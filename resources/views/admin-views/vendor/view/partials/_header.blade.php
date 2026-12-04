@@ -279,7 +279,7 @@
                         value: $('meta[name="csrf-token"]').attr('content')
                     }))
                     .appendTo('body')
-                    .trigger('submit');
+                    .get(0).submit();
             }
         });
     });

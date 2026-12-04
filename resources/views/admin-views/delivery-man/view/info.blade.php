@@ -976,10 +976,10 @@
         $('.request-alert').on('click', function() {
             let url = $(this).data('url');
             let message = $(this).data('message');
-            request_alert(url, message);
+            postRequestAlert(url, message);
         })
 
-        function request_alert(url, message) {
+        function postRequestAlert(url, message) {
             Swal.fire({
                 title: '{{ translate('messages.are_you_sure') }}',
                 text: message,
@@ -1001,7 +1001,7 @@
                             value: $('meta[name="csrf-token"]').attr('content')
                         }))
                         .appendTo('body')
-                        .trigger('submit');
+                        .get(0).submit();
                 }
             })
         }

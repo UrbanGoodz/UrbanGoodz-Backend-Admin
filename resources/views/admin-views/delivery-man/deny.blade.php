@@ -173,7 +173,7 @@
     <script src="{{asset('public/assets/admin')}}/js/view-pages/deliveryman-new-denied-list.js"></script>
     <script>
         "use strict";
-        function request_alert(url, message) {
+        function postRequestAlert(url, message) {
             Swal.fire({
                 title: '{{translate('messages.are_you_sure')}}',
                 text: message,
@@ -195,7 +195,7 @@
                             value: $('meta[name="csrf-token"]').attr('content')
                         }))
                         .appendTo('body')
-                        .trigger('submit');
+                        .get(0).submit();
                 }
             })
         }
