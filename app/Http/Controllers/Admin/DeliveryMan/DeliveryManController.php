@@ -104,7 +104,8 @@ class DeliveryManController extends BaseController
         $deliveryMen = $this->deliveryManRepo->getZoneWiseListWhere(
             zoneId: $zoneId,
             searchValue: $searchBy,
-            filters: ['type' => 'zone_wise', 'application_status' => 'pending'],
+            // Every pending application must be visible: self-registered drivers do not always have type 'zone_wise'.
+            filters: ['application_status' => 'pending'],
             relations: ['zone'],
             dataLimit: config('default_pagination')
         );
@@ -119,7 +120,7 @@ class DeliveryManController extends BaseController
         $deliveryMen = $this->deliveryManRepo->getZoneWiseListWhere(
             zoneId: $zoneId,
             searchValue: $searchBy,
-            filters: ['type' => 'zone_wise', 'application_status' => 'denied'],
+            filters: ['application_status' => 'denied'],
             relations: ['zone'],
             dataLimit: config('default_pagination')
         );
