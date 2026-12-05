@@ -25,6 +25,14 @@ die() { echo "[cutover] ABORT: $*" >&2; exit 1; }
 [ ! -e "$PREV" ] || die "rollback dir already exists, refusing to overwrite: $PREV"
 [ "$(cd "$LIVE" && pwd)" != "$(cd "$REL" && pwd)" ] || die "live and release are the same folder"
 
+# ---- runtime files that are not in git: if live has one and the release lacks it, the swap would break the app
+# (Release 11 missed storage/oauth-*.key and the item-details API failed app-wide until they were restored).
+for f in storage/oauth-private.key storage/oauth-public.key oauth-private.key oauth-public.key public/storage; do
+  if [ -e "$LIVE/$f" ] || [ -L "$LIVE/$f" ]; then
+    { [ -e "$REL/$f" ] || [ -L "$REL/$f" ]; } || die "live has $f but the release does not: copy it (rsync -a, trailing slashes) or run php artisan storage:link, then retry"
+  fi
+done
+
 # ---- the path-poisoned caches must not travel
 rm -f "$REL"/bootstrap/cache/config.php "$REL"/bootstrap/cache/routes-*.php "$REL"/bootstrap/cache/events.php "$REL"/bootstrap/cache/modules.php 2>/dev/null || true
 rm -f "$REL"/storage/framework/views/*.php 2>/dev/null || true

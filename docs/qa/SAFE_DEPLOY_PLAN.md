@@ -119,3 +119,9 @@ Rules for every release:
 5. **The newest rollback folder stays extracted** (it is the roll-back target). Archive and remove all older ones after
    every swap; each release adds ~36,000 files against the 300,000 cap.
 6. Route counts change when routes are added: compare against live's count plus the named new routes, not a fixed figure.
+
+7. **Runtime files not in git must exist in the release before the swap.** Release 11 missed `storage/oauth-private.key`
+   and `storage/oauth-public.key`; the item-details API failed app-wide until they were restored. `cutover.sh` now refuses
+   to swap if live has any of `storage/oauth-*.key`, `oauth-*.key` or `public/storage` that the release lacks. After every
+   swap also call one authenticated API endpoint (item details) and check for 200, not only the admin pages.
+
