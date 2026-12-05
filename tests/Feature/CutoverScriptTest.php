@@ -178,4 +178,32 @@ SH);
 
         $this->assertSame(5, $code, $out);
     }
+
+    public function test_it_refuses_to_swap_when_live_has_oauth_keys_the_release_lacks(): void
+    {
+        $live = $this->app('live', 'old'); $rel = $this->app('release', 'new'); $prev = "{$this->root}/prev";
+        file_put_contents("{$live}/storage/oauth-private.key", 'k');
+        file_put_contents("{$live}/storage/oauth-public.key", 'k');
+
+        [$code, $out] = $this->cutover($live, $rel, $prev);
+
+        $this->assertNotSame(0, $code, $out);
+        $this->assertStringContainsString('oauth-private.key', $out);
+        $this->assertSame('old', file_get_contents("{$live}/TAG"), 'nothing was swapped');
+        $this->assertDirectoryDoesNotExist($prev);
+    }
+
+    public function test_it_swaps_when_the_release_has_the_same_oauth_keys(): void
+    {
+        $live = $this->app('live', 'old'); $rel = $this->app('release', 'new'); $prev = "{$this->root}/prev";
+        foreach ([$live, $rel] as $d) {
+            file_put_contents("{$d}/storage/oauth-private.key", 'k');
+            file_put_contents("{$d}/storage/oauth-public.key", 'k');
+        }
+
+        [$code, $out] = $this->cutover($live, $rel, $prev);
+
+        $this->assertSame(0, $code, $out);
+        $this->assertSame('new', file_get_contents("{$live}/TAG"));
+    }
 }
