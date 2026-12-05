@@ -49,3 +49,40 @@ Ranked by (impact on launch and growth) over (effort), grounded in what the code
 ## 5. Platform
 - Admin 2FA, audit log, data export/delete requests (CCPA), accessibility pass, image CDN, feature flags, staged rollouts.
 - Unified wallet/loyalty/gift cards, referral engine, in-app support with response-time targets.
+
+## 6. Load board: shipper billing, then social-media sourcing (decided Dec 2026: launch first, build these after)
+Read `docs/qa/LOAD_BOARD_BRIEF.md` first: today NOTHING charges a shipper (completing a load only creates a pending driver
+earning and a pending ledger row). Order of work, each its own release behind a flag that is off by default:
+
+**6a. Shipper billing (Release 12).** Each shipper pays for its own loads; the driver is paid in full.
+- Card hold at posting (load goes live only after the hold); capture per load after proof of delivery; one charge per shipper
+  on a shared route; driver sees one route total with a line per shipper; one failed payment never delays the others.
+- Cancellation after a driver claims the load: a fee, with the driver's share, written into shipper terms first.
+- Decide first: holds expire after ~7 days (re-authorise, or charge at posting and refund); fee handling on small loads;
+  pay guarantee OFF by default (if on: capped per shipper, history required, collections process); card only in v1 with a
+  net-30 placeholder column; confirm with Stripe/legal whether the existing manual driver payout is acceptable without
+  Connect (Connect is not finished on the account).
+- Mandatory tests: shipper A can never see shipper B's load/package/price; B's failed payment does not delay A or C;
+  cancellation split; hold expiry; refund on cancel; the reconciler completes a paid-but-unreported capture.
+- Reuse: `UrbanGoodzPaymentService` (manual capture, `live_controlled`, `URBAN_GOODZ_LIVE_UNRESTRICTED`), the idempotent
+  completion + reconciler pattern, `UrbanGoodzPaymentLedger`, webhook dedup, the driver earning/payout flow.
+- Rollout: single-shipper routes in test mode, then multi-shipper in test mode, then one real $1 load, then live.
+
+**6b. Social-media sourcing (after billing; it depends on verified, paying shippers).** No scraping of Facebook/Instagram/
+TikTok/X (breaks platform terms, gets blocked, legal exposure, scam-heavy). Shippers come to us through consent-based paths:
+1. "Add from a post" in the admin: paste a post's text or a screenshot -> the existing AI parser
+   (`LoadBoardNLPService::parseLoadFromText`, plus a vision step for screenshots) -> a DRAFT load with the shipper's contact
+   -> a person reviews -> the shipper gets a message with our link to confirm and pay.
+2. A public "Post a load" page and QR code (no account to start; card authorised before the load goes live). We share the
+   link in our own posts/ads and when replying to a shipper's public post.
+3. An inbound Messenger/WhatsApp Business number: shipper messages us, the AI builds a draft load. Inbound only; outbound
+   needs opt-in and approved templates.
+4. A forwarding mailbox (e.g. `loads@`) on the existing email ingestion.
+5. A referral reward using the existing `LoadPartnerReferral` record.
+Guard rails: take a load only with the shipper's consent via our link, never republish their post; verify the shipper and
+hold their card before the load is visible to drivers (the main defence against fake loads and double brokering);
+no bulk unsolicited texts or calls (TCPA), mind CAN-SPAM for email.
+
+**6c. Existing partner connectors.** DAT and Truckstop adapters work once credentials exist; Direct Freight, Trulos,
+TruckSmarter, Trucker Path and TB Load are fail-closed ("awaiting partnership agreement and API credentials"). TrukTek's
+public board works without credentials but is read-only. Pursue partnerships in parallel; they are business work, not code.
