@@ -68,6 +68,22 @@ earning and a pending ledger row). Order of work, each its own release behind a 
   completion + reconciler pattern, `UrbanGoodzPaymentLedger`, webhook dedup, the driver earning/payout flow.
 - Rollout: single-shipper routes in test mode, then multi-shipper in test mode, then one real $1 load, then live.
 
+**6a-2. Shipper pricing and plans (decided direction, Dec 2026; set the numbers after ~50-100 real loads).**
+Not a monthly fee for everyone: this is a two-sided marketplace and casual, price-sensitive shippers (the social-media
+kind) will not pay a subscription before they have seen value; fewer shippers means fewer loads and drivers leave.
+- **Pay as you go** (default): a platform fee on each load (percentage with a minimum). Launch offer: first 3 loads with no
+  platform fee. A "free trial" never means a free load (the driver is always paid); it means our fee is waived. Card on file.
+- **Route plan** (shippers with recurring/multi-stop routes): 30-day free trial, then a monthly fee. Includes the route
+  builder, recurring schedules, a lower per-load fee, a dedicated driver pool and reporting.
+- **Business**: invoicing/net-30, API, priority drivers (the placeholder column from 6a; not built in v1).
+- Price the Route plan below what a typical route shipper saves: monthly fee < (pay-as-you-go fee - plan fee) x loads per
+  month x average load value. Decide the pay-as-you-go fee and what the plan includes BEFORE building.
+- Trial rules (auto-renewal / negative-option laws, chargeback avoidance): card at signup, no charge until the trial ends,
+  clear renewal price and date shown at signup, a reminder email ~7 days before the trial ends, one-click cancel.
+- Build on top of shipper billing (6a), using Stripe's subscription billing for the monthly part and per-load charges for
+  the rest; check whether the existing store-subscription module (`subscription_*` settings) can supply the plan/trial
+  plumbing before writing new code. Launch with pay-per-load only.
+
 **6b. Social-media sourcing (after billing; it depends on verified, paying shippers).** No scraping of Facebook/Instagram/
 TikTok/X (breaks platform terms, gets blocked, legal exposure, scam-heavy). Shippers come to us through consent-based paths:
 1. "Add from a post" in the admin: paste a post's text or a screenshot -> the existing AI parser
