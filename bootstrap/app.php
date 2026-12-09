@@ -99,6 +99,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'current-module' => CurrentModule::class,
             'admin-rental-module' => AdminRentalModuleCheckMiddleware::class,
             'provider-rental-module' => ProviderRentalModuleCheckMiddleware::class,
+            'legacy-rental-customer-gate' => \App\Http\Middleware\GateLegacyRentalCustomerApi::class,
             'business' => \App\Http\Middleware\BusinessMiddleware::class,
             'dispatcher' => \App\Http\Middleware\DispatcherMiddleware::class,
             'dispatch-territory' => \App\Http\Middleware\DispatchTerritoryScope::class,

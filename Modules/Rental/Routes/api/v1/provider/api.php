@@ -112,7 +112,7 @@ Route::group(['prefix' => 'rental', 'as' => 'rental.',  'middleware' =>  ['local
         Route::POST('update-business-setup', [BusinessSettingsController::class, 'updateStoreSetup']);
     });
 
-    Route::group(['middleware' => 'module-check'], function () {
+    Route::group(['middleware' => ['legacy-rental-customer-gate', 'module-check']], function () {
         Route::get('coupon/list/all', [Coupon::class, 'list']);
         Route::group(['prefix' => 'coupon', 'middleware' => 'auth:api'], function () {
             Route::get('list', [Coupon::class, 'list']);
