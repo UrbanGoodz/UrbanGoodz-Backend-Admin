@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\UrbanGoodz;
 use App\Http\Controllers\Controller;
 use App\Models\UrbanGoodzRentalAsset;
 use App\Models\UrbanGoodzRentalBooking;
+use App\Services\UrbanGoodz\PackageScanAIService;
 use App\Services\UrbanGoodz\VendorAIService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -12,7 +13,8 @@ use Illuminate\Http\Request;
 class RentalAIController extends Controller
 {
     public function __construct(
-        private VendorAIService $vendorAI
+        private VendorAIService $vendorAI,
+        private PackageScanAIService $packageScanAI
     ) {}
 
     // ─── ASSET SEARCH ──────────────────────────────────────────────────
@@ -72,11 +74,11 @@ class RentalAIController extends Controller
         // Check availability for date range
         $availableIds = UrbanGoodzRentalBooking::where('status', 'confirmed')
             ->where(function ($q) use ($data) {
-                $q->whereBetween('start_date', [$data['start_date'], $data['end_date']])
-                  ->orWhereBetween('end_date', [$data['start_date'], $data['end_date']])
+                $q->whereBetween('start_at', [$data['start_date'], $data['end_date']])
+                  ->orWhereBetween('end_at', [$data['start_date'], $data['end_date']])
                   ->orWhere(function ($q2) use ($data) {
-                      $q2->where('start_date', '<=', $data['start_date'])
-                         ->where('end_date', '>=', $data['end_date']);
+                      $q2->where('start_at', '<=', $data['start_date'])
+                         ->where('end_at', '>=', $data['end_date']);
                   });
             })
             ->pluck('rental_asset_id')
@@ -102,7 +104,7 @@ class RentalAIController extends Controller
                 'features' => $a->features,
                 'transmission' => $a->transmission,
                 'fuel_type' => $a->fuel_type,
-                'images' => $a->images,
+                'images' => $a->photos,
             ])
             ->toArray();
 
@@ -193,11 +195,11 @@ class RentalAIController extends Controller
         // Check availability
         $bookedIds = UrbanGoodzRentalBooking::where('status', 'confirmed')
             ->where(function ($q) use ($start, $end) {
-                $q->whereBetween('start_date', [$start, $end])
-                  ->orWhereBetween('end_date', [$start, $end])
+                $q->whereBetween('start_at', [$start, $end])
+                  ->orWhereBetween('end_at', [$start, $end])
                   ->orWhere(function ($q2) use ($start, $end) {
-                      $q2->where('start_date', '<=', $start)
-                         ->where('end_date', '>=', $end);
+                      $q2->where('start_at', '<=', $start)
+                         ->where('end_at', '>=', $end);
                   });
             })
             ->pluck('rental_asset_id')
@@ -291,14 +293,14 @@ class RentalAIController extends Controller
         $bookings = UrbanGoodzRentalBooking::where('rental_asset_id', $data['asset_id'])
             ->where('status', 'confirmed')
             ->where(function ($q) use ($data) {
-                $q->whereBetween('start_date', [$data['start_date'], $data['end_date']])
-                  ->orWhereBetween('end_date', [$data['start_date'], $data['end_date']])
+                $q->whereBetween('start_at', [$data['start_date'], $data['end_date']])
+                  ->orWhereBetween('end_at', [$data['start_date'], $data['end_date']])
                   ->orWhere(function ($q2) use ($data) {
-                      $q2->where('start_date', '<=', $data['start_date'])
-                         ->where('end_date', '>=', $data['end_date']);
+                      $q2->where('start_at', '<=', $data['start_date'])
+                         ->where('end_at', '>=', $data['end_date']);
                   });
             })
-            ->get(['start_date', 'end_date']);
+            ->get(['start_at', 'end_at']);
 
         $isAvailable = $bookings->isEmpty();
 
@@ -309,7 +311,7 @@ class RentalAIController extends Controller
 
         while ($current <= $end) {
             $dayBooked = $bookings->contains(function ($b) use ($current) {
-                return $current->between($b->start_date, $b->end_date);
+                return $current->between($b->start_at, $b->end_at);
             });
 
             $calendar[] = [
@@ -327,8 +329,8 @@ class RentalAIController extends Controller
             'is_available' => $isAvailable,
             'calendar' => $calendar,
             'blocked_dates' => $bookings->map(fn($b) => [
-                'start' => $b->start_date,
-                'end' => $b->end_date,
+                'start' => $b->start_at,
+                'end' => $b->end_at,
             ])->toArray(),
         ]);
     }
@@ -355,16 +357,16 @@ class RentalAIController extends Controller
 
         // Insurance
         $insuranceCost = 0;
-        if ($data['insurance'] === 'basic') $insuranceCost = 15 * $days;
-        elseif ($data['insurance'] === 'premium') $insuranceCost = 30 * $days;
+        if (($data['insurance'] ?? null) === 'basic') $insuranceCost = 15 * $days;
+        elseif (($data['insurance'] ?? null) === 'premium') $insuranceCost = 30 * $days;
 
         // Additional driver
         $additionalDriverCost = ($data['additional_driver'] ?? false) ? 10 * $days : 0;
 
         // Mileage
         $mileageCost = 0;
-        if ($data['mileage_limit'] === '100_per_day') $mileageCost = 0.25 * 100 * $days;
-        elseif ($data['mileage_limit'] === '200_per_day') $mileageCost = 0.20 * 200 * $days;
+        if (($data['mileage_limit'] ?? null) === '100_per_day') $mileageCost = 0.25 * 100 * $days;
+        elseif (($data['mileage_limit'] ?? null) === '200_per_day') $mileageCost = 0.20 * 200 * $days;
 
         // Weekly discount
         $discount = 0;
@@ -421,20 +423,20 @@ class RentalAIController extends Controller
             ->where('status', 'confirmed')
             ->firstOrFail();
 
-        $asset = $booking->rentalAsset;
+        $asset = $booking->asset;
 
         // Check availability for extension period
-        $newEnd = \Carbon\Carbon::parse($booking->end_date)->addDays($data['additional_days']);
+        $newEnd = \Carbon\Carbon::parse($booking->end_at)->addDays($data['additional_days']);
 
         $conflict = UrbanGoodzRentalBooking::where('rental_asset_id', $booking->rental_asset_id)
             ->where('status', 'confirmed')
             ->where('id', '!=', $booking->id)
             ->where(function ($q) use ($booking, $newEnd) {
-                $q->whereBetween('start_date', [$booking->end_date, $newEnd])
-                  ->orWhereBetween('end_date', [$booking->end_date, $newEnd])
+                $q->whereBetween('start_at', [$booking->end_at, $newEnd])
+                  ->orWhereBetween('end_at', [$booking->end_at, $newEnd])
                   ->orWhere(function ($q2) use ($booking, $newEnd) {
-                      $q2->where('start_date', '<=', $booking->end_date)
-                         ->where('end_date', '>=', $newEnd);
+                      $q2->where('start_at', '<=', $booking->end_at)
+                         ->where('end_at', '>=', $newEnd);
                   });
             })
             ->exists();
@@ -455,7 +457,7 @@ class RentalAIController extends Controller
                 'additional_days' => $data['additional_days'],
                 'new_end_date' => $newEnd->format('Y-m-d'),
                 'additional_cost' => '$' . number_format($additionalCost, 2),
-                'current_end_date' => $booking->end_date,
+                'current_end_date' => $booking->end_at,
             ],
         ]);
     }
@@ -473,7 +475,7 @@ class RentalAIController extends Controller
             ->where('customer_id', auth('api')->id())
             ->firstOrFail();
 
-        $asset = $booking->rentalAsset;
+        $asset = $booking->asset;
         $hourlyRate = $asset->hourly_rate ?? ($asset->daily_rate / 24);
         $lateFee = $hourlyRate * $data['hours_late'] * 1.5; // 1.5x hourly
 
@@ -618,10 +620,10 @@ class RentalAIController extends Controller
         $charges = [];
         if ($data['mileage_start'] !== null && $data['mileage_end'] !== null) {
             $milesDriven = $data['mileage_end'] - $data['mileage_start'];
-            $asset = $booking->rentalAsset;
-            $includedMiles = $asset->in = 100 * ($booking->end_date->diffInDays($booking->start_date) + 1);
-            if ($milesDriven > $includedMilesin) {
-                $excess = $milesDriven - $includedMilesin;
+            $asset = $booking->asset;
+            $includedMiles = 100 * (abs($booking->end_at->diffInDays($booking->start_at)) + 1);
+            if ($milesDriven > $includedMiles) {
+                $excess = $milesDriven - $includedMiles;
                 $charges[] = [
                     'type' => 'excess_mileage',
                     'miles' => $excess,
@@ -631,7 +633,7 @@ class RentalAIController extends Controller
             }
         }
 
-        if ($data['fuel_level'] !== null && $data['fuel_level'] !== 'full') {
+        if (($data['fuel_level'] ?? null) !== null && $data['fuel_level'] !== 'full') {
             $charges[] = [
                 'type' => 'fuel_refill',
                 'level_returned' => $data['fuel_level'],
@@ -648,7 +650,7 @@ class RentalAIController extends Controller
             'end_mileage' => $data['mileage_end'] ?? $booking->end_mileage,
             'fuel_level' => $data['fuel_level'] ?? $booking->fuel_level,
             'additional_charges' => $totalCharges,
-            'charges_breakdown' => json_encode($charges),
+            'charges_breakdown' => $charges,
         ]);
 
         return response()->json([
