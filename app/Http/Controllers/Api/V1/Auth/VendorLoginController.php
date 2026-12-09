@@ -48,13 +48,14 @@ class VendorLoginController extends Controller
                 $token = $this->genarate_token($request['email']);
                 $vendor = Vendor::where(['email' => $request['email']])->first();
 
-            $storeSubscriptionCheck=  $this->storeSubscriptionCheck($vendor?->stores[0],$vendor,$token);
+            $firstStore = $vendor?->stores->first();
+            $storeSubscriptionCheck=  $this->storeSubscriptionCheck($firstStore,$vendor,$token);
 
                     if(data_get($storeSubscriptionCheck,'type') != null){
                         return response()->json(data_get($storeSubscriptionCheck,'data'), data_get($storeSubscriptionCheck,'code'));
                     }
 
-                    if($vendor?->stores[0]?->module?->module_type == 'rental'){
+                    if($firstStore?->module?->module_type == 'rental'){
                         if(!addon_published_status('Rental')){
                             $errors = [];
                             array_push($errors, ['code' => 'auth-001', 'message' => translate('rental_module_is_not_available')]);
@@ -65,7 +66,7 @@ class VendorLoginController extends Controller
                     }
                 $vendor->auth_token = $token;
                 $vendor->save();
-                return response()->json(['token' => $token, 'zone_wise_topic'=> $vendor->stores[0]->zone->store_wise_topic, 'module_type' => $vendor?->stores[0]?->module?->module_type], 200);
+                return response()->json(['token' => $token, 'zone_wise_topic'=> $firstStore->zone->store_wise_topic, 'module_type' => $firstStore?->module?->module_type], 200);
             }  else {
                 $errors = [];
                 array_push($errors, ['code' => 'auth-001', 'message' => translate('Credential_do_not_match,_please_try_again')]);
