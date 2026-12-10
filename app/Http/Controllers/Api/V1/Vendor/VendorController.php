@@ -665,7 +665,7 @@ class VendorController extends Controller
         $vendor = $request['vendor'];
 
         $notifications = Notification::active()->where(function($q) use($vendor){
-            $q->whereNull('zone_id')->orWhere('zone_id', $vendor->stores[0]->zone_id);
+            $q->whereNull('zone_id')->orWhere('zone_id', $vendor->stores->first()?->zone_id);
         })->where('tergat', 'store')->where('created_at', '>=', \Carbon\Carbon::today()->subDays(7))->get();
 
         $notifications->append('data');
