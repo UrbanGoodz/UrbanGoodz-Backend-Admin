@@ -14,6 +14,7 @@ use App\CentralLogics\Helpers;
 use App\Models\VendorEmployee;
 use App\Mail\StoreRegistration;
 use App\Models\BusinessSetting;
+use App\Models\UrbanGoodzServiceProvider;
 use App\CentralLogics\StoreLogic;
 use App\Http\Controllers\Controller;
 use App\Mail\VendorSelfRegistration;
@@ -66,7 +67,7 @@ class VendorLoginController extends Controller
                     }
                 $vendor->auth_token = $token;
                 $vendor->save();
-                return response()->json(['token' => $token, 'zone_wise_topic'=> $firstStore->zone->store_wise_topic, 'module_type' => $firstStore?->module?->module_type], 200);
+                return response()->json(['token' => $token, 'zone_wise_topic'=> $firstStore?->zone?->store_wise_topic, 'module_type' => $firstStore?->module?->module_type], 200);
             }  else {
                 $errors = [];
                 array_push($errors, ['code' => 'auth-001', 'message' => translate('Credential_do_not_match,_please_try_again')]);
@@ -300,6 +301,13 @@ class VendorLoginController extends Controller
 
     private function storeSubscriptionCheck($store, $vendor,$token){
         if (! $store) {
+            if ($vendor instanceof Vendor && $this->hasApprovedServiceProviderProfile($vendor)) {
+                // A Services Booking provider with no conventional Store is a
+                // legitimate, approved account -- not reached for any vendor
+                // who already has a store, since this branch only runs when
+                // $store is null to begin with.
+                return ['type' => null];
+            }
             return [
                 'type' => 'errors',
                 'code' => 403,
@@ -386,6 +394,13 @@ class VendorLoginController extends Controller
             ];
         }
         return null ;
+    }
+
+    private function hasApprovedServiceProviderProfile(Vendor $vendor): bool
+    {
+        return UrbanGoodzServiceProvider::where('vendor_id', $vendor->id)
+            ->where('approval_status', 'approved')
+            ->exists();
     }
 
 }

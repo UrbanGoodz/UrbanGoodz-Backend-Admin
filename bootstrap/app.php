@@ -22,6 +22,7 @@ use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\Subscription;
 use App\Http\Middleware\VendorMiddleware;
 use App\Http\Middleware\VendorTokenIsValid;
+use App\Http\Middleware\VendorTokenIsValidServiceBookingOnly;
 use App\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
 use Illuminate\Auth\Middleware\Authorize;
@@ -80,6 +81,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'vendor' => VendorMiddleware::class,
             'deliveryman' => DeliveryManWebMiddleware::class,
             'vendor.api' => VendorTokenIsValid::class,
+            'vendor.api.servicebooking' => VendorTokenIsValidServiceBookingOnly::class,
             'dm.api' => DmTokenIsValid::class,
             'module' => ModulePermissionMiddleware::class,
             'installation-check' => InstallationMiddleware::class,
