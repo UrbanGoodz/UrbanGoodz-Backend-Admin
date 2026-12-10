@@ -20,7 +20,7 @@ Route::prefix('customer/service-bookings')->group(function(){
         Route::post('replacement', [BookServicesAIController::class, 'findReplacement']);
     });
 });
-Route::prefix('vendor/service-bookings')->middleware(['vendor.api','actch:vendor_app'])->group(function(){
+Route::prefix('vendor/service-bookings')->middleware(['vendor.api.servicebooking','actch:vendor_app'])->group(function(){
     Route::get('profile',[VendorServiceBookingController::class,'profile']);Route::put('profile',[VendorServiceBookingController::class,'updateProfile']);Route::post('onboarding/submit',[VendorServiceBookingController::class,'submitOnboarding']);Route::get('service-areas',[VendorServiceBookingController::class,'serviceAreas']);Route::put('service-areas',[VendorServiceBookingController::class,'replaceServiceAreas']);Route::get('services',[VendorServiceBookingController::class,'services']);Route::post('services',[VendorServiceBookingController::class,'storeService']);Route::put('services/{service}',[VendorServiceBookingController::class,'updateService']);Route::delete('services/{service}',[VendorServiceBookingController::class,'deleteService']);Route::put('availability',[VendorServiceBookingController::class,'availability']);Route::get('bookings',[VendorServiceBookingController::class,'bookings']);Route::get('bookings/{booking}',[VendorServiceBookingController::class,'booking']);Route::post('bookings/{booking}/quote',[VendorServiceBookingController::class,'quote']);Route::post('bookings/{booking}/status',[VendorServiceBookingController::class,'transition']);Route::get('earnings',[VendorServiceBookingController::class,'earnings']);
 
     // Book Services AI - Vendor
