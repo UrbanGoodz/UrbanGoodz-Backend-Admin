@@ -70,7 +70,7 @@ class UrbanGoodzStrandedSafety
                 'version' => self::VERSIONS[self::DOC_SAMARITAN_PLEDGE],
                 'title' => 'Goodz Samaritan pledge',
                 'body' => implode("\n\n", [
-                    'I am helping a neighbour, not performing licensed work. I will only accept requests I can complete safely and competently.',
+                    'I am helping a neighbor, not performing licensed work. I will only accept requests I can complete safely and competently.',
                     'I will not attempt towing, recovery, mechanical repair, or anything at an accident scene.',
                     'I will not ask for payment outside Urban Goodz, and I will not pressure anyone for a tip or a higher amount than I offered.',
                     'I will treat the person I am helping with respect, and I will leave if either of us feels unsafe.',
@@ -146,10 +146,6 @@ class UrbanGoodzStrandedSafety
             return $full + ['verified' => false];
         }
 
-        $user = \App\Models\User::find($userId);
-        if (! $user || empty($user->is_phone_verified)) {
-            return self::deny('phone_verification_required', 'Verify your phone number so a helper can reach you. It only takes a moment.') + ['verified' => false];
-        }
         foreach (self::requiredDocumentsFor(UrbanGoodzStrandedVerification::ROLE_CUSTOMER) as $document) {
             if (! self::hasConsented($userId, UrbanGoodzStrandedVerification::ROLE_CUSTOMER, $document)) {
                 return self::deny('consent_required', 'Please review and accept the Stranded safety terms to continue.',
@@ -178,14 +174,14 @@ class UrbanGoodzStrandedSafety
     public static function communityGate(?int $userId): array
     {
         if (!$userId) {
-            return self::deny('sign_in_required', 'Sign in to help your neighbours.');
+            return self::deny('sign_in_required', 'Sign in to help your neighbors.');
         }
         $user = \App\Models\User::find($userId);
         if (!$user || (isset($user->is_active) && !$user->is_active) || (isset($user->status) && $user->status !== null && (int) $user->status === 0)) {
             return self::deny('account_unavailable', 'This account cannot take Stranded requests.');
         }
         if (empty($user->is_phone_verified)) {
-            return self::deny('phone_verification_required', 'Verify your phone number to help neighbours nearby.');
+            return self::deny('phone_verification_required', 'Verify your phone number to help neighbors nearby.');
         }
 
         $helped = \App\Models\UrbanGoodzStrandedOffer::where('responder_id', $userId)->whereNotNull('selected_at')->pluck('request_id');
@@ -196,7 +192,7 @@ class UrbanGoodzStrandedSafety
 
         foreach (self::requiredDocumentsFor(self::ROLE_COMMUNITY) as $document) {
             if (!self::hasConsented($userId, self::ROLE_COMMUNITY, $document)) {
-                return self::deny('consent_required', 'Please review and accept the Stranded safety terms to help neighbours.',
+                return self::deny('consent_required', 'Please review and accept the Stranded safety terms to help neighbors.',
                     ['document' => $document, 'version' => self::VERSIONS[$document]]);
             }
         }
