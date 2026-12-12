@@ -1,5 +1,14 @@
 # Safe production deploy plan (no in-place merge)
 
+## Trunk rule (read first)
+
+`main-prod` is the only branch a release is ever built from. `claude/post-r4-fixes` must
+never be used again — it predates the Gate-Legacy-Rental-API feature (middleware, config
+flag, one migration, two test files) that is live in production, and building a release
+from it would silently remove that feature. `main-prod` was rebuilt from
+`prod/snapshot-20261209` (the real production state) with the later fixes cherry-picked
+on top, specifically to keep both.
+
 Why: the production checkout has its own commits and local edits, and a direct `git merge`
 there produced 25 conflicts. Resolving conflicts by hand on a live server is where bad
 deploys come from. Instead: build the new version beside the old one, test it, then swap
