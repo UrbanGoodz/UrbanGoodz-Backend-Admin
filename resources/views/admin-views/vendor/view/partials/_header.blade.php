@@ -227,7 +227,7 @@
     </div>
 
 
-@push('script')
+@push('script_2')
 <script>
     "use strict";
     // Owns the confirm behaviour for the approve / reject controls defined in
