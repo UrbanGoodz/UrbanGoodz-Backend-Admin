@@ -369,7 +369,13 @@ function checkZone(lat, lng) {
                 document.getElementById('latlng').style.setProperty('display', 'flex', 'important');
                 document.getElementById('outOfZone').style.setProperty('display', 'none', 'important');
             } else {
-                $('#choice_zones').val('').trigger('change');
+                // Public signup sets pinOutsideZone: keep the zone and module they picked
+                // and say what is wrong. Admin pages share this file and keep the old reset.
+                if (window.mapConfig.translations.pinOutsideZone) {
+                    toastr.error(window.mapConfig.translations.pinOutsideZone);
+                } else {
+                    $('#choice_zones').val('').trigger('change');
+                }
                 $('#latitude').val('');
                 $('#longitude').val('');
                 document.getElementById('latlng').style.setProperty('display', 'none', 'important');
