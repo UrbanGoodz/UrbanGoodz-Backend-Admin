@@ -720,6 +720,7 @@
                 selectZone: "{{ translate('Select_Zone_From_The_Dropdown') }}",
                 geolocationError: "{{ translate('Error:_Your_browser_doesnot_support_geolocation.') }}",
                 outOfZone: "{{ translate('messages.out_of_coverage') }}",
+                pinOutsideZone: @json(translate('messages.Please place the marker inside the available zone area.')),
             },
             urls: {
                 zoneCoordinates: "{{ route('admin.zone.get-coordinates', ['id' => ':coordinatesZoneId']) }}",
@@ -736,7 +737,7 @@
     <script src="{{ asset('public/assets/admin/js/file-preview/pdf.min.js') }}"></script>
     <script src="{{ asset('public/assets/admin/js/file-preview/pdf-worker.min.js') }}"></script>
     <script src="{{ asset('public/assets/admin/js/file-preview/store-join-us.js') }}"></script>
-    <script src="{{ asset('public/assets/admin/js/view-pages/map-functionality.js') }}"></script>
+    <script src="{{ asset('public/assets/admin/js/view-pages/map-functionality.js') }}?v=20261216"></script>
 
     <script
         src="https://maps.googleapis.com/maps/api/js?key={{ \App\CentralLogics\Helpers::get_business_settings('map_api_key') }}&libraries=drawing,places,marker,geometry&v=3.61&language={{ str_replace('_', '-', app()->getLocale()) }}&callback=initMap"

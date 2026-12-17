@@ -59,7 +59,8 @@
                 @if ( isset($payment_status) && $payment_status == 'fail')
                     <a href="{{ route('restaurant.back',['store_id' => $store_id ?? null]) }}" class="btn-home" style="background:#e74c3c">{{ translate('Try_again') }}</a>
                 @else
-                    <a href="{{ route('home',['new_user'=> true]) }}" class="btn-home">{{ translate('Back to Home') }}</a>
+                    <p>{{ translate('Your account is waiting for approval. Once it is approved, sign in with the email and password you just created, here or in the Urban Goodz Vendor app.') }}</p>
+                    <a href="{{ route('login', ['tab' => \App\CentralLogics\Helpers::get_login_url('store_login_url')]) }}" class="btn-home">{{ translate('Go to vendor login') }}</a>
                 @endif
             </div>
         </div>
