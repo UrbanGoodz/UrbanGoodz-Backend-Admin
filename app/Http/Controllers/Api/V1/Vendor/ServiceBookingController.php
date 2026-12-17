@@ -26,6 +26,31 @@ class ServiceBookingController extends Controller
         return $provider;
     }
 
+    /**
+     * Storeless providers cannot reach vendor/update-fcm-token or vendor/logout
+     * (those sit behind the store-gated VendorTokenIsValid). These two mirror
+     * them for owners inside the service-bookings group only.
+     */
+    public function updateFcmToken(Request $request)
+    {
+        $data = $request->validate(['fcm_token' => 'required|string|max:4096']);
+        $vendor = $request['vendor'];
+        $vendor->firebase_token = $data['fcm_token'];
+        $vendor->save();
+
+        return response()->json(['message' => translate('messages.updated_successfully')], 200);
+    }
+
+    public function logout(Request $request)
+    {
+        $vendor = $request['vendor_employee'] ?? $request['vendor'];
+        $vendor->auth_token = null;
+        $vendor->firebase_token = null;
+        $vendor->save();
+
+        return response()->json(['message' => 'Logged out'], 200);
+    }
+
     public function profile(Request $request)
     {
         $vendor=$request['vendor'];

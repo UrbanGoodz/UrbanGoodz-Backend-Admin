@@ -208,4 +208,50 @@ class ServiceBookingStorelessProviderTest extends TestCase
         $notificationsResponse->assertStatus(403);
         $notificationsResponse->assertJsonPath('errors.0.code', 'store_inactive');
     }
+
+    public function test_storeless_provider_can_save_a_push_token_and_log_out(): void
+    {
+        $vendor = $this->makeVendor();
+        $this->makeApprovedProvider($vendor);
+        $vendor->auth_token = 'storeless-push-token-'.Str::random(8);
+        $vendor->save();
+        $headers = ['Authorization' => 'Bearer '.$vendor->auth_token, 'vendorType' => 'owner'];
+
+        $this->withHeaders($headers)
+            ->putJson('/api/v1/vendor/service-bookings/fcm-token', ['fcm_token' => 'device-token-abc'])
+            ->assertOk();
+        $this->assertSame('device-token-abc', $vendor->fresh()->firebase_token);
+
+        $this->withHeaders($headers)
+            ->putJson('/api/v1/vendor/service-bookings/fcm-token', [])
+            ->assertStatus(422);
+
+        $this->withHeaders($headers)
+            ->postJson('/api/v1/vendor/service-bookings/logout')
+            ->assertOk();
+        $fresh = $vendor->fresh();
+        $this->assertNull($fresh->auth_token);
+        $this->assertNull($fresh->firebase_token);
+
+        // The old token no longer works after logout.
+        $this->withHeaders($headers)
+            ->getJson('/api/v1/vendor/service-bookings/bookings')
+            ->assertStatus(401);
+    }
+
+    public function test_push_token_and_logout_routes_reject_a_vendor_with_no_provider_profile(): void
+    {
+        $vendor = $this->makeVendor();
+        $vendor->auth_token = 'storeless-no-provider-push-'.Str::random(8);
+        $vendor->save();
+        $headers = ['Authorization' => 'Bearer '.$vendor->auth_token, 'vendorType' => 'owner'];
+
+        $this->withHeaders($headers)
+            ->putJson('/api/v1/vendor/service-bookings/fcm-token', ['fcm_token' => 'x'])
+            ->assertStatus(403);
+        $this->withHeaders($headers)
+            ->postJson('/api/v1/vendor/service-bookings/logout')
+            ->assertStatus(403);
+        $this->assertNotNull($vendor->fresh()->auth_token);
+    }
 }
