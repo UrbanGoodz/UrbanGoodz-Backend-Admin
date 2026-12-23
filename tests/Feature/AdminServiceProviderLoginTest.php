@@ -225,6 +225,8 @@ class AdminServiceProviderLoginTest extends TestCase
     {
         $provider = $this->provider();
         $this->asAdmin();
+        $this->get(route('admin.urban-goodz.vendors.index'))->assertOk()
+            ->assertSee('href="'.route('admin.urban-goodz.service-providers.index').'"', false);
         $this->get(route('admin.urban-goodz.service-providers.index'))->assertOk()->assertSee('Approval');
         $this->get(route('admin.urban-goodz.service-providers.create'))->assertOk()->assertSee('create_login');
         $this->get(route('admin.urban-goodz.service-providers.edit', $provider->id))->assertOk();
