@@ -31,7 +31,7 @@ class StoreWithoutDeliveryTimeTest extends TestCase
         $zone = DB::table('zones')->insertGetId(['name' => $key, 'coordinates' => DB::raw("ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))')"), 'status' => 1]);
         $vendorId = DB::table('vendors')->insertGetId([
             'f_name' => 'New', 'l_name' => 'Seller', 'phone' => '+1'.random_int(1000000000, 9999999999),
-            'email' => "{$key}@example.test", 'password' => 'x', 'status' => 1, 'login_remember_token' => 'token',
+            'email' => "{$key}@example.test", 'password' => 'x', 'status' => 1, 'login_remember_token' => 'token', 'created_at' => now(),
         ]);
         $this->storeId = DB::table('stores')->insertGetId([
             'name' => 'New Store', 'phone' => '+1'.random_int(1000000000, 9999999999), 'email' => "s{$key}@example.test",
