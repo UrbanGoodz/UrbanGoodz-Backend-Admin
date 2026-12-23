@@ -852,12 +852,12 @@ trait PlaceNewOrder
                 'status_code' => 403,
             ],
 
-            $request->payment_method === 'digital_payment' && !Helpers::get_business_settings('digital_payment')['status'] => [
+            $request->payment_method === 'digital_payment' && !(Helpers::get_business_settings('digital_payment')['status'] ?? 0) => [
                 'code'    => 'digital_payment',
                 'message' => translate('messages.digital_payment_for_the_order_not_available_at_this_time'),
                 'status_code' => 403,
             ],
-            $request->payment_method === 'cash_on_delivery' && !Helpers::get_business_settings('cash_on_delivery')['status'] => [
+            $request->payment_method === 'cash_on_delivery' && !(Helpers::get_business_settings('cash_on_delivery')['status'] ?? 0) => [
                 'code'    => 'digital_payment',
                 'message' => translate('messages.Cash_on_delivery_for_the_order_not_available_at_this_time'),
                 'status_code' => 403,

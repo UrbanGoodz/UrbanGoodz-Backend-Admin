@@ -33,7 +33,7 @@ class PlaceOrder extends Mailable
 
         $url=route('order_invoice',['id' => base64_encode($order_id)]);
 
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','user')->where('email_type', 'new_order')->first();
         $template=$data?$data->email_template:3;
         $user_name = $order?->customer?->f_name.' '.$order?->customer?->l_name;

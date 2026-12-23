@@ -36,7 +36,7 @@ class ProviderRegistration extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=RentalEmailTemplate::where('type','admin')->where('email_type', 'provider_registration')->first();
         $template=$data?$data->email_template:1;
         $url = '';

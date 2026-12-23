@@ -3581,7 +3581,7 @@ class Helpers
 
         try {
             if ($response_body['is_valid'] && $response_body['result']['item']['id'] == env('REACT_APP_KEY')) {
-                $previous_active = json_decode(BusinessSetting::where('key', 'app_activation')->first()->value ?? '[]');
+                $previous_active = json_decode(BusinessSetting::where('key', 'app_activation')->first()?->value ?? '[]');
                 $found = 0;
                 foreach ($previous_active as $key => $item) {
                     if ($item->software_id == env('REACT_APP_KEY')) {

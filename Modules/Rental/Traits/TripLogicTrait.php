@@ -167,7 +167,7 @@ trait TripLogicTrait
             DB::commit();
 
             if ($trip->is_guest  == 0) {
-                $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+                $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
                 if (isset($trip->customer->ref_by) && $trip->customer->order_count == 0  && $ref_status == 1) {
                     $ref_code_exchange_amt = BusinessSetting::where('key', 'ref_earning_exchange_rate')->first()->value;
                     $referar_user = User::where('id', $trip->customer->ref_by)->first();
@@ -519,7 +519,7 @@ trait TripLogicTrait
 
     public static function getAdditionalCharge(): float
     {
-        if (BusinessSetting::where('key', 'additional_charge_status')->first()?->value != 1) {
+        if (BusinessSetting::where('key', 'additional_charge_status')->first()->value != 1) {
             return 0;
         }
         return BusinessSetting::where('key', 'additional_charge')->first()?->value ?? 0;

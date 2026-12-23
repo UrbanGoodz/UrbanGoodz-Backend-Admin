@@ -1687,11 +1687,11 @@ class ReportController extends Controller
     }
     public function generateStatement($id)
     {
-        $company_phone = BusinessSetting::where('key', 'phone')->first()->value;
-        $company_email = BusinessSetting::where('key', 'email_address')->first()->value;
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
-        $company_web_logo = BusinessSetting::where('key', 'logo')->first()->value;
-        $footer_text =BusinessSetting::where(['key' => 'footer_text'])->first()->value;
+        $company_phone = BusinessSetting::where('key', 'phone')->first()?->value;
+        $company_email = BusinessSetting::where('key', 'email_address')->first()?->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
+        $company_web_logo = BusinessSetting::where('key', 'logo')->first()?->value;
+        $footer_text =BusinessSetting::where(['key' => 'footer_text'])->first()?->value;
 
         $trip_transaction = TripTransaction::with('trip', 'trip.trip_details', 'trip.customer', 'trip.provider')->where('id', $id)->first();
         $data["email"] = $trip_transaction->trip->customer != null ? $trip_transaction->trip->customer["email"] : translate('email_not_found');

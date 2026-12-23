@@ -39,7 +39,7 @@ class CustomerRegistrationPOS extends Mailable
     {
         // return $this->view('email-templates.customer-registration')->with(['name' => $this->name,'type'=>$this->type]);
 
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','user')->where('email_type', 'pos_registration')->first();
         $template=$data?$data->email_template:10;
         $user_name = $this->name;

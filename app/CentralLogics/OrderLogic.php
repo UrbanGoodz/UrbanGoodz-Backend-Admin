@@ -85,7 +85,7 @@ class OrderLogic
     public static function create_transaction($order, $received_by = false, $status = null)
     {
         $type = $order->order_type;
-        $dm_tips_manage_status = BusinessSetting::where('key', 'dm_tips_status')->first()->value;
+        $dm_tips_manage_status = BusinessSetting::where('key', 'dm_tips_status')->first()?->value;
         $admin_subsidy = 0;
         $amount_admin = 0;
         $store_d_amount = 0;
@@ -377,7 +377,7 @@ class OrderLogic
                   }
                 }
                 if ($order->is_guest  == 0) {
-                    $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+                    $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
                     if (isset($order->customer->ref_by) && $order->customer->order_count == 0  && $ref_status == 1) {
                         $ref_code_exchange_amt = BusinessSetting::where('key', 'ref_earning_exchange_rate')->first()->value;
                         $referar_user = User::where('id', $order->customer->ref_by)->first();
@@ -448,7 +448,7 @@ class OrderLogic
 
     public static function create_transaction_parcel_cancel($order, $received_by = false)
     {
-        $dm_tips_manage_status = BusinessSetting::where('key', 'dm_tips_status')->first()->value;
+        $dm_tips_manage_status = BusinessSetting::where('key', 'dm_tips_status')->first()?->value;
         $admin_subsidy = 0;
         $admin_coupon_discount_subsidy = 0;
         $store_discount_amount = 0;
@@ -595,14 +595,14 @@ class OrderLogic
 
             $adminWallet->digital_received = $adminWallet->digital_received - $order->order_amount;
             $adminWallet->save();
-            if (BusinessSetting::where('key', 'wallet_add_refund')->first()->value == 1 && $order->is_guest  == 0) {
+            if (BusinessSetting::where('key', 'wallet_add_refund')->first()?->value == 1 && $order->is_guest  == 0) {
                 CustomerLogic::create_wallet_transaction($order->user_id, $order->order_amount, 'order_refund', $order->id);
             }
         } elseif (($order->payment_status == "partially_paid")) {
 
             $adminWallet->digital_received = $adminWallet->digital_received - $order->partially_paid_amount;
             $adminWallet->save();
-            if (BusinessSetting::where('key', 'wallet_add_refund')->first()->value == 1  &&  $order->is_guest  == 0) {
+            if (BusinessSetting::where('key', 'wallet_add_refund')->first()?->value == 1  &&  $order->is_guest  == 0) {
                 CustomerLogic::create_wallet_transaction($order->user_id, $order->partially_paid_amount, 'order_refund', $order->id);
             }
         }

@@ -35,7 +35,7 @@ class UserPasswordResetMail extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','user')->where('email_type', 'forget_password')->first();
         $template=$data?$data->email_template:4;
         $code = $this->otp;

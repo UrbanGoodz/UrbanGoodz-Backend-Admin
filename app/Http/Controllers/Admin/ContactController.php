@@ -130,7 +130,7 @@ class ContactController extends Controller
         $data = array('body' => $request['mail_body'], 'name' => $contact->name);
         try {
             Mail::send('email-templates.customer-message', $data, function ($message) use ($contact, $request) {
-                $message->to($contact['email'], BusinessSetting::where(['key' => 'business_name'])->first()->value)
+                $message->to($contact['email'], BusinessSetting::where(['key' => 'business_name'])->first()?->value)
                     ->subject($request['subject']);
             });
 

@@ -110,7 +110,7 @@ class BusinessSettingsController extends Controller
                     true
                 )
             )['status'] ?? null;
-            $offline_payment_status = BusinessSetting::where('key', 'offline_payment_status')->first()->value;
+            $offline_payment_status = BusinessSetting::where('key', 'offline_payment_status')->first()?->value;
             return view('admin-views.business-settings.settings.payment-index', compact('digital_payment_methods_count', 'offline_payment_methods_count', 'cash_on_delivery_status', 'digital_payment_status', 'offline_payment_status'));
 
         case 'deliveryman':
@@ -1435,7 +1435,7 @@ class BusinessSettingsController extends Controller
         $moduleType = $request->module_type ?? 'grocery';
         if ($moduleType == 'ride-share' && addon_published_status('RideShare')) {
 
-            $language = BusinessSetting::where('key', 'language')->first()->value;
+            $language = BusinessSetting::where('key', 'language')->first()?->value;
             $langs = json_decode($language);
             $defaultLang = $langs[0];
             $cacheKey = 'fcm_notification_form_html_' . $moduleType . '_' . implode('_', $langs);

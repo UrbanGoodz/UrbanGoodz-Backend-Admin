@@ -32,7 +32,7 @@ class TripBooking extends Mailable
 
         $url=route('admin.trip_invoice',['id' => base64_encode($trip_id) ,'type' =>'trip']);
 
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=RentalEmailTemplate::where('type','user')->where('email_type', 'new_order')->first();
         $template=$data?$data->email_template:3;
         $user_name = $trip->customer->f_name.' '.$trip->customer->l_name;

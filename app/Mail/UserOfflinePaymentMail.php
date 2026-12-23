@@ -35,7 +35,7 @@ class UserOfflinePaymentMail extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $sub=translate('Payment_approved');
         $status = $this->status;
         if($status == 'approved'){

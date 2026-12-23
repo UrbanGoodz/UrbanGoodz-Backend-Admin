@@ -52,7 +52,7 @@ class VendorController extends Controller
     public function get_profile(Request $request)
     {
         $vendor = $request['vendor'];
-        $min_amount_to_pay_store = BusinessSetting::where('key' , 'min_amount_to_pay_store')->first()->value ?? 0;
+        $min_amount_to_pay_store = BusinessSetting::where('key' , 'min_amount_to_pay_store')->first()?->value ?? 0;
         $store = Helpers::store_data_formatting($vendor->stores[0], false);
         $discount=Helpers::get_store_discount($vendor->stores[0]);
         unset($store['discount']);
@@ -93,7 +93,7 @@ class VendorController extends Controller
         $vendor['show_pay_now_button'] = false;
         $digital_payment = Helpers::get_business_settings('digital_payment');
 
-        if ($min_amount_to_pay_store <= $vendor?->wallet?->collected_cash && $digital_payment['status'] == 1 &&  $vendor?->wallet?->collected_cash  >  $vendor?->wallet?->balance ){
+        if ($min_amount_to_pay_store <= $vendor?->wallet?->collected_cash && ($digital_payment['status'] ?? 0) == 1 &&  $vendor?->wallet?->collected_cash  >  $vendor?->wallet?->balance ){
             $vendor['show_pay_now_button'] = true;
         }
 
@@ -1127,7 +1127,7 @@ class VendorController extends Controller
 
 
 
-            $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()->value;
+            $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()?->value;
             if (isset($free_delivery_over)) {
                 if ($free_delivery_over <= $product_price + $total_addon_price - $coupon_discount_amount - $store_discount_amount) {
                     $order->delivery_charge = 0;

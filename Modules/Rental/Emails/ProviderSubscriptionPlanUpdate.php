@@ -35,7 +35,7 @@ class ProviderSubscriptionPlanUpdate extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=RentalEmailTemplate::where('type','provider')->where('email_type', 'subscription-plan_upadte')->first();
         $user_link=DataSetting::where('key','store_login_url')->first()?->value ?? 'store';
 

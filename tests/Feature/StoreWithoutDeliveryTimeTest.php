@@ -64,4 +64,14 @@ class StoreWithoutDeliveryTimeTest extends TestCase
         $this->assertSame(0, $result[0]['min_delivery_time']);
         $this->assertSame(0, $result[0]['max_delivery_time']);
     }
+
+    public function test_the_seller_app_can_sign_in_when_online_payment_was_never_set_up(): void
+    {
+        DB::table('business_settings')->where('key', 'digital_payment')->delete();
+        $token = Str::random(60);
+        DB::table('vendors')->where('id', $this->vendor->id)->update(['auth_token' => $token]);
+
+        $this->withHeaders(['Authorization' => "Bearer {$token}", 'vendorType' => 'owner'])
+            ->getJson('/api/v1/vendor/profile')->assertOk()->assertJsonPath('stores.0.name', 'New Store');
+    }
 }

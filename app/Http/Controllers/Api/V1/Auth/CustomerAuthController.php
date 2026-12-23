@@ -538,7 +538,7 @@ class CustomerAuthController extends Controller
         $lastName = $nameParts[1] ?? '';
         //Save point to refeer
         if ($request->ref_code) {
-            $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+            $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
             if ($ref_status != '1') {
                 return response()->json(['errors' => Helpers::error_formater('ref_code', translate('messages.referer_disable'))], 403);
             }
@@ -1238,7 +1238,7 @@ class CustomerAuthController extends Controller
         $lastName = $nameParts[1] ?? '';
         //Save point to refeer
         if ($request->ref_code) {
-            $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+            $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
             if ($ref_status != '1') {
                 return response()->json(['errors' => Helpers::error_formater('ref_code', translate('messages.referer_disable'))], 403);
             }

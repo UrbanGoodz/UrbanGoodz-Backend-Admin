@@ -532,7 +532,7 @@ class OrderController extends Controller
             return back();
         }
 
-        $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()->value;
+        $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()?->value;
         if (isset($free_delivery_over)) {
             if ($free_delivery_over <= $product_price + $total_addon_price - $coupon_discount_amount - $store_discount_amount) {
                 $order->delivery_charge = 0;
@@ -906,7 +906,7 @@ class OrderController extends Controller
         }
 
         if ($request->order_status == 'delivered') {
-            $order_delivery_verification = (boolean)\App\Models\BusinessSetting::where(['key' => 'order_delivery_verification'])->first()->value;
+            $order_delivery_verification = (boolean)\App\Models\BusinessSetting::where(['key' => 'order_delivery_verification'])->first()?->value;
             if($order_delivery_verification)
             {
                 if($request->otp)
@@ -1219,7 +1219,7 @@ class OrderController extends Controller
                 $order->total_tax_amount = round($tax_amount, config('round_up_to_digit'));
                 $order->tax_status = $tax_status;
 
-        $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()->value;
+        $free_delivery_over = BusinessSetting::where('key', 'free_delivery_over')->first()?->value;
         if (isset($free_delivery_over)) {
             if ($free_delivery_over <= $product_price + $total_addon_price - $coupon_discount_amount - $store_discount_amount) {
                 $order->delivery_charge = 0;

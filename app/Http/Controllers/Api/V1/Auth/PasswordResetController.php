@@ -36,7 +36,7 @@ class PasswordResetController extends Controller
             return response()->json(['errors' => Helpers::error_processor($validator)], 403);
         }
 
-        $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()->value??0;
+        $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()?->value??0;
 
         $customer = User::when(isset($request->phone) ,function($query) use ($request){
             return $query->where('phone', $request->phone);
@@ -320,7 +320,7 @@ class PasswordResetController extends Controller
         }
 
 
-        $webApiKey = BusinessSetting::where('key', 'firebase_web_api_key')->first()->value??'';
+        $webApiKey = BusinessSetting::where('key', 'firebase_web_api_key')->first()?->value??'';
 
 //        $firebaseOTPVerification = Helpers::get_business_settings('firebase_otp_verification');
 //        $webApiKey = $firebaseOTPVerification ? $firebaseOTPVerification['web_api_key'] : '';

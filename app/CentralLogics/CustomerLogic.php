@@ -15,7 +15,7 @@ class CustomerLogic
 
     public static function create_wallet_transaction($user_id, float $amount, $transaction_type, $reference)
     {
-        if (BusinessSetting::where('key', 'wallet_status')->first()->value != 1) return false;
+        if (BusinessSetting::where('key', 'wallet_status')->first()?->value != 1) return false;
         $user = User::find($user_id);
         $current_balance = $user->wallet_balance;
 

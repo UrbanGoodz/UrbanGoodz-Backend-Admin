@@ -33,7 +33,7 @@ class AddFundToWallet extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','user')->where('email_type', 'add_fund')->first();
         $template=$data?$data->email_template:6;
         $wallet = $this->wallet;
