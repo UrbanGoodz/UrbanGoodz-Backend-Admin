@@ -171,6 +171,35 @@ class UrbanGoodzVendorBusinessDirectoryTest extends TestCase
         ])->total());
     }
 
+    public function test_approval_reflects_the_joining_decision_not_the_store_default(): void
+    {
+        $pendingId = $this->createVendor("waiting-{$this->fixtureSuffix}", null);
+        $deniedId = $this->createVendor("refused-{$this->fixtureSuffix}", 0);
+        // Both stores carry admin_approval_status = 'approved', the column default.
+        $this->createStore($pendingId, $this->activeModuleId, "Waiting Store {$this->fixtureSuffix}");
+        $this->createStore($deniedId, $this->activeModuleId, "Refused Store {$this->fixtureSuffix}");
+
+        $rows = $this->directory->paginate(['tab' => 'accounts', 'search' => $this->fixtureSuffix]);
+
+        $approval = fn (int $vendorId) => $rows->firstWhere('vendor_id', $vendorId)->approval_status;
+        $this->assertSame('pending', $approval($pendingId));
+        $this->assertSame('denied', $approval($deniedId));
+        $this->assertSame('approved', $approval($this->activeVendorId));
+        $this->assertSame('not_started', $approval($this->orphanVendorId));
+    }
+
+    public function test_every_link_that_changes_the_list_jumps_to_it(): void
+    {
+        $admin = $this->createAdmin(1, 'directory-mobile');
+
+        $html = $this->actingAs($admin, 'admin')
+            ->withSession(['login_remember_token' => $admin->login_remember_token])
+            ->get(route('admin.urban-goodz.vendors.index'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('id="directory-records"', $html);
+        $this->assertStringContainsString('tab=pending-onboarding#directory-records', $html);
+    }
+
     public function test_primary_admin_can_open_read_only_directory_and_legacy_store_link_remains(): void
     {
         $admin = $this->createAdmin(1, 'directory-owner');
@@ -213,7 +242,7 @@ class UrbanGoodzVendorBusinessDirectoryTest extends TestCase
             ->assertForbidden();
     }
 
-    private function createVendor(string $key, int $status): int
+    private function createVendor(string $key, ?int $status): int
     {
         return DB::table('vendors')->insertGetId([
             'f_name' => ucfirst($key),

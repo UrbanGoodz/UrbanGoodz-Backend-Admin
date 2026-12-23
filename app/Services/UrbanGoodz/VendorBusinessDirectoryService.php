@@ -130,7 +130,7 @@ class VendorBusinessDirectoryService
             ->selectRaw("COALESCE(s.name, '[No store]') AS business_name")
             ->selectRaw("'Vendor Account' AS role_type")
             ->selectRaw('v.email, v.phone, NULL AS city, z.name AS zone_name, m.module_name')
-            ->selectRaw("COALESCE(s.admin_approval_status, 'not_started') AS approval_status")
+            ->selectRaw($this->vendorApprovalSql().' AS approval_status')
             ->selectRaw("CASE WHEN v.status = 1 THEN 'active' ELSE 'inactive' END AS active_status")
             ->selectRaw('COALESCE(vs.store_count, 0) AS store_count')
             ->selectRaw('COALESCE(vs.offering_count, 0) AS offering_count')
@@ -378,6 +378,21 @@ class VendorBusinessDirectoryService
                 ->whereColumn('qi.store_id', 'qs.id')->where('qi.status', 1)->where('qi.is_approved', 1))
             ->whereExists(fn (Builder $moduleZone) => $moduleZone->selectRaw('1')->from('module_zone as qmz')
                 ->whereColumn('qmz.module_id', 'qs.module_id')->whereColumn('qmz.zone_id', 'qs.zone_id'));
+    }
+
+    /**
+     * Joining requests are decided on vendors.status (NULL = waiting, 0 = denied);
+     * stores.admin_approval_status defaults to 'approved' and is never written by
+     * that decision, so on its own it labels waiting and denied vendors approved.
+     */
+    private function vendorApprovalSql(): string
+    {
+        return "CASE
+            WHEN s.id IS NULL THEN 'not_started'
+            WHEN v.status IS NULL THEN 'pending'
+            WHEN v.status <> 1 THEN 'denied'
+            ELSE COALESCE(s.admin_approval_status, 'pending')
+        END";
     }
 
     private function classificationSql(): string
