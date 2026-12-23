@@ -686,7 +686,8 @@ class BusinessSettingsController extends Controller
         Helpers::businessUpdateOrInsert(
             ['key' => 'mail_config'],
             [
-                'value' => json_encode([
+                // Keep timeout, auth_mode and local_domain: only the switch changes here.
+                'value' => json_encode(array_merge($data ?? [], [
                     'status' => $request['status'] ?? 0,
                     'name' => $data['name'] ?? '',
                     'host' => $data['host'] ?? '',
@@ -696,7 +697,7 @@ class BusinessSettingsController extends Controller
                     'email_id' => $data['email_id'] ?? '',
                     'encryption' => $data['encryption'] ?? '',
                     'password' => $data['password'] ?? '',
-                ]),
+                ])),
                 'updated_at' => now(),
             ]
         );

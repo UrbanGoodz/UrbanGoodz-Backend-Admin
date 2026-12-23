@@ -61,4 +61,32 @@ class MailRuntimeConfigurationTest extends TestCase
         $this->assertStringContainsString("'decryption'", $source);
         $this->assertStringNotContainsString("'password' => \$password", $source);
     }
+
+    public function test_the_admin_switch_controls_the_flag_every_email_is_gated_on(): void
+    {
+        $service = app(MailRuntimeConfiguration::class);
+        $saved = [
+            'driver' => 'smtp', 'host' => 'smtp.example.test', 'port' => 587,
+            'username' => 'mailer@example.test', 'password' => 'secret',
+            'email_id' => 'from@example.test', 'name' => 'Urban Goodz',
+        ];
+
+        $service->apply($saved + ['status' => 1]);
+        $this->assertTrue(Config::get('mail.status'));
+
+        $service->apply($saved + ['status' => 0]);
+        $this->assertFalse(Config::get('mail.status'));
+    }
+
+    public function test_an_incomplete_configuration_leaves_email_off(): void
+    {
+        Config::set('mail.status', true);
+
+        try {
+            app(MailRuntimeConfiguration::class)->apply(['status' => 1, 'driver' => 'smtp']);
+            $this->fail('An incomplete configuration must be rejected.');
+        } catch (\RuntimeException) {
+            $this->assertFalse(Config::get('mail.status'));
+        }
+    }
 }

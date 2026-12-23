@@ -52,6 +52,11 @@ class MailRuntimeConfiguration
         $configuration = $this->normalize($configuration);
         $missing = $this->missingFields($configuration);
 
+        // Every transactional email in the app is gated on config('mail.status'),
+        // which has no other source. Clear it first so an incomplete or
+        // undecryptable configuration can never leave a stale "on" behind.
+        Config::set('mail.status', false);
+
         if ($missing !== []) {
             throw new RuntimeException('Missing mail configuration fields: '.implode(', ', $missing));
         }
@@ -71,6 +76,7 @@ class MailRuntimeConfiguration
         Config::set("mail.mailers.{$mailer}.local_domain", $configuration['local_domain']);
         Config::set('mail.from.address', $configuration['email_id']);
         Config::set('mail.from.name', $configuration['name']);
+        Config::set('mail.status', (bool) $configuration['status']);
 
         return $configuration;
     }
