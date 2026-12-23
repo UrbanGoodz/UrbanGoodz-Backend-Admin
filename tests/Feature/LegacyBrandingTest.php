@@ -57,7 +57,7 @@ class LegacyBrandingTest extends TestCase
 
         foreach ($files as $file) {
             $visible = preg_replace('/\{\{--.*?--\}\}/s', '', $file->getContents());
-            if (preg_match('/6 ?am ?mart|6amtech|sixam|sixvalley/i', $visible)) {
+            if (preg_match('/6 ?am ?mart|6amtech|sixam|sixvalley|stackfood/i', $visible)) {
                 $found[] = $file->getPathname();
             }
         }

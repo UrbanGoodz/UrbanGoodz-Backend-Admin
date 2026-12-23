@@ -5529,7 +5529,7 @@ return array (
   'Landing Page' => 'الصفحة المقصودة',
   'can’t update properly and you can’t see the updated preview.' => 'لا يمكن التحديث بشكل صحيح ولا يمكنك رؤية المعاينة المحدثة.',
   'Currently You are Using' => 'حاليا أنت تستخدم',
-  'Stackfood Default Admin Landing Page.' => 'الصفحة المقصودة الافتراضية للمسؤول Urban Goodz.',
+  'Urban Goodz Default Admin Landing Page.' => 'الصفحة المقصودة الافتراضية للمسؤول Urban Goodz.',
   'If_you_want_to_set_up_your_own_landing_page_please_follow_tha_instructions_below' => 'إذا كنت تريد إعداد صفحتك المقصودة، فيرجى اتباع الإرشادات أدناه',
   'Want_to_Turn_Off_the_Default_Admin_Landing_Page_?' => 'هل تريد إيقاف تشغيل الصفحة المقصودة الافتراضية للمسؤول؟',
   'If_disabled,_the_landing_page_won’t_be_visible_to_anyone' => 'إذا تم تعطيلها، فلن تكون الصفحة المقصودة مرئية لأي شخص',
