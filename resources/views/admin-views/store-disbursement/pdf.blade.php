@@ -203,8 +203,8 @@
                         <div class="date">{{ \App\CentralLogics\Helpers::time_date_format(date("Y-m-d h:i:s",time())) }}</div>
                     </div>
                 </td>
-                @php($logo = \App\Models\BusinessSetting::where(['key' => 'logo'])->first()->value)
-                @php($address = \App\Models\BusinessSetting::where(['key' => 'address'])->first()->value)
+                @php($logo = \App\Models\BusinessSetting::where(['key' => 'logo'])->first()?->value)
+                @php($address = \App\Models\BusinessSetting::where(['key' => 'address'])->first()?->value)
                 <td class="text-right">
                     <div class="right text-right">
                         <div class="logo">

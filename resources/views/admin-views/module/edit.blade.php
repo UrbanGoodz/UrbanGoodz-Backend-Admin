@@ -234,7 +234,6 @@ active
             @if ($module->module_type=='parcel')
                 $('#module_des_card').hide();
             @endif
-            $('.ckeditor').ckeditor();
         });
 
         $('#reset_btn').click(function(){

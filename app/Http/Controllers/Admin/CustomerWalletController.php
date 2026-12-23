@@ -20,7 +20,7 @@ class CustomerWalletController extends Controller
 {
     public function add_fund_view()
     {
-        if (BusinessSetting::where('key', 'wallet_status')->first()->value != 1) {
+        if (BusinessSetting::where('key', 'wallet_status')->first()?->value != 1) {
             Toastr::error(trans('messages.customer_wallet_disable_warning_admin'));
             return back();
         }

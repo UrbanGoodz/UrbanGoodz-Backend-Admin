@@ -1,6 +1,6 @@
 @extends('layouts.admin.app')
 
-@section('title',\App\Models\BusinessSetting::where(['key'=>'business_name'])->first()->value??translate('messages.dashboard'))
+@section('title',\App\Models\BusinessSetting::where(['key'=>'business_name'])->first()?->value??translate('messages.dashboard'))
 
 @push('css_or_js')
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -288,7 +288,7 @@
             dataLabels: {
                 enabled: false,
                 style: {
-                    colors: ['#005555', '#b9e0e0',]
+                    colors: ['#161616', '#b9e0e0',]
                 }
             },
             responsive: [{
@@ -299,9 +299,9 @@
                     },
                 }
             }],
-            colors: ['#005555','#111'],
+            colors: ['#161616','#111'],
             fill: {
-                colors: ['#005555','#b9e0e0']
+                colors: ['#161616','#b9e0e0']
             },
             legend: {
                 show: false
@@ -329,21 +329,21 @@
                 toolbar: {
                     show:false
                 },
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
-            colors: ['#76ffcd','#ff6d6d', '#005555'],
+            colors: ['#76ffcd','#ff6d6d', '#161616'],
             dataLabels: {
                 enabled: false,
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             stroke: {
                 curve: 'smooth',
                 width: 2,
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             fill: {
                 type: 'gradient',
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             xaxis: {
                 //   type: 'datetime',

@@ -37,7 +37,7 @@ class VendorStatus extends Mailable
     {
         // return $this->view('email-templates.self-registration')->with(['status'=>$this->status, 'name'=>$this->name]);
 
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
 
         $status = $this->status;
         if($status == 'suspended'){

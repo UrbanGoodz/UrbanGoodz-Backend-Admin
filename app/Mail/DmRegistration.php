@@ -38,7 +38,7 @@ class DmRegistration extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','admin')->where('email_type', 'dm_registration')->first();
         $template=$data?$data->email_template:1;
         $url = '';

@@ -35,7 +35,7 @@ class ProviderWithdrawRequestMail extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $status = $this->status;
         if($status == 'approved'){
             $data=RentalEmailTemplate::where('type','provider')->where('email_type', 'withdraw_approve')->first();

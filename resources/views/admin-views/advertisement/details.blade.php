@@ -13,7 +13,7 @@ active
 active
 @endsection
 @push('css_or_js')
-    <link rel="stylesheet" type="text/css" href="{{asset('public/assets/admin/css/daterangepicker.css')}}"/>
+    <link rel="stylesheet" type="text/css" href="{{asset('public/assets/admin/vendor/daterangepicker/daterangepicker.css')}}"/>
 @endpush
 
 @section('content')
@@ -21,7 +21,7 @@ active
 
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
         <h1 class="page-header-title m-0 d-flex align-items-center gap-2">
-            <img src="{{asset('public/assets/admin/img/advertisement.png')}}" alt="">
+            <img src="{{asset('public/assets/admin/img/advertisement-list.png')}}" alt="">
             {{ translate('Ads Details') }}
         </h1>
         <div class="d-flex gap-1">
@@ -383,7 +383,7 @@ active
                         </h5>
                         <a href="{{route('admin.store.view', $advertisement->store_id)}}" class="media align-items-start deco-none resturant--information-single">
                             <div class="avatar avatar-circle">
-                                <img class="avatar-img w-75px" src="{{ $advertisement->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/food-default-image.png') }}" alt="image">
+                                <img class="avatar-img w-75px" src="{{ $advertisement->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/2.png') }}" alt="image">
 
                             </div>
                             <div class="media-body pl-3">

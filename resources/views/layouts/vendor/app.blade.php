@@ -528,10 +528,11 @@ $verifiedBadgePopupLabel = isset($moduleType) && $moduleType == 'rental' ? trans
             appId: "{{isset($fcm_credentials['appId']) ? $fcm_credentials['appId'] : ''}}",
             measurementId: "{{isset($fcm_credentials['measurementId']) ? $fcm_credentials['measurementId'] : ''}}"
         };
-        firebase.initializeApp(firebaseConfig);
-        const messaging = firebase.messaging();
+        // Push is optional: without saved Firebase settings the rest of the page must still work.
+        const messaging = firebaseConfig.projectId ? (firebase.initializeApp(firebaseConfig), firebase.messaging()) : null;
 
         function startFCM() {
+            if (!messaging) return;
             messaging
                 .requestPermission()
                 .then(function () {
@@ -604,7 +605,7 @@ $verifiedBadgePopupLabel = isset($moduleType) && $moduleType == 'rental' ? trans
         @php($order_notification_type = \App\CentralLogics\Helpers::get_business_settings('order_notification_type') ?? 'firebase')
         let order_type = 'all';
         let is_trip = false;
-        messaging.onMessage(function (payload) {
+        messaging?.onMessage(function (payload) {
             if (payload.data.order_id && payload.data.type === 'new_order') {
                 @if(\App\CentralLogics\Helpers::employee_module_permission_check('order') && $order_notification_type == 'firebase')
                     order_type = payload.data.order_type

@@ -80,7 +80,7 @@ class DeliverymanController extends Controller
             $dm['avg_rating'] = (float) (($dm->combinedRating->average) ? $dm->combinedRating->average : (!empty($dm->rating[0]) ? $dm->rating[0]->average : 0));
             $dm['rating_count'] = (float) (($dm->combinedRating->total) ? $dm->combinedRating->total : (!empty($dm->rating[0]) ? $dm->rating[0]->rating_count : 0));
             }else{
-            $min_amount_to_pay_dm = BusinessSetting::where('key', 'min_amount_to_pay_dm')->first()->value ?? 0;
+            $min_amount_to_pay_dm = BusinessSetting::where('key', 'min_amount_to_pay_dm')->first()?->value ?? 0;
             $dm['avg_rating'] = (float) (!empty($dm->rating[0]) ? $dm->rating[0]->average : 0);
             $dm['rating_count'] = (float) (!empty($dm->rating[0]) ? $dm->rating[0]->rating_count : 0);
         }
@@ -149,7 +149,7 @@ class DeliverymanController extends Controller
         $dm['show_pay_now_button'] = false;
         $dm['show_withdraw_button'] = false;
         $digital_payment = Helpers::get_business_settings('digital_payment');
-        if ($min_amount_to_pay_dm <= $dm?->wallet?->collected_cash && $digital_payment['status'] == 1 && ($dm['Payable_Balance'] > $dm['withdraw_able_balance'])) {
+        if ($min_amount_to_pay_dm <= $dm?->wallet?->collected_cash && ($digital_payment['status'] ?? 0) == 1 && ($dm['Payable_Balance'] > $dm['withdraw_able_balance'])) {
             $dm['show_pay_now_button'] = true;
         }
 

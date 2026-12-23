@@ -161,7 +161,7 @@
                                 </div>
                             </div>
                         @endif
-                        @if ($toggle_veg_non_veg && config('module.' . $store->module->module_type)['veg_non_veg'])
+                        @if (config('toggle_veg_non_veg') && config('module.' . $store->module->module_type)['veg_non_veg'])
                             <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div class="">
                                     <label
@@ -292,21 +292,21 @@
                             <div class="input-group">
                                 <input type="number" id="minimum_delivery_time" name="minimum_delivery_time"
                                     class="form-control" placeholder="Min: 10"
-                                    value="{{ explode('-', $store->delivery_time)[0] }}"
+                                    value="{{ explode('-', $store->delivery_time.' - ')[0] }}"
                                     title="{{ translate('messages.minimum_delivery_time') }}">
                                 <input type="number" name="maximum_delivery_time" class="form-control"
                                     placeholder="Max: 20"
-                                    value="{{ explode(' ', explode('-', $store->delivery_time)[1])[0] }}"
+                                    value="{{ explode(' ', explode('-', $store->delivery_time.' - ')[1])[0] }}"
                                     title="{{ translate('messages.maximum_delivery_time') }}">
                                 <select name="delivery_time_type" class="form-control text-capitalize" required>
                                     <option value="min"
-                                        {{ explode(' ', explode('-', $store->delivery_time)[1])[1] == 'min' ? 'selected' : '' }}>
+                                        {{ explode(' ', explode('-', $store->delivery_time.' - ')[1])[1] == 'min' ? 'selected' : '' }}>
                                         {{ translate('messages.minutes') }}</option>
                                     <option value="hours"
-                                        {{ explode(' ', explode('-', $store->delivery_time)[1])[1] == 'hours' ? 'selected' : '' }}>
+                                        {{ explode(' ', explode('-', $store->delivery_time.' - ')[1])[1] == 'hours' ? 'selected' : '' }}>
                                         {{ translate('messages.hours') }}</option>
                                     <option value="days"
-                                        {{ explode(' ', explode('-', $store->delivery_time)[1])[1] == 'days' ? 'selected' : '' }}>
+                                        {{ explode(' ', explode('-', $store->delivery_time.' - ')[1])[1] == 'days' ? 'selected' : '' }}>
                                         {{ translate('messages.days') }}</option>
                                 </select>
                             </div>
@@ -572,7 +572,7 @@
                 type: 'warning',
                 showCancelButton: true,
                 cancelButtonColor: 'default',
-                confirmButtonColor: '#00868F',
+                confirmButtonColor: '#9A5B00',
                 cancelButtonText: '{{ translate('messages.no') }}',
                 confirmButtonText: '{{ translate('messages.yes') }}',
                 reverseButtons: true
@@ -611,7 +611,7 @@
                 type: 'warning',
                 showCancelButton: true,
                 cancelButtonColor: 'default',
-                confirmButtonColor: '#00868F',
+                confirmButtonColor: '#9A5B00',
                 cancelButtonText: '{{ translate('messages.no') }}',
                 confirmButtonText: '{{ translate('messages.yes') }}',
                 reverseButtons: true

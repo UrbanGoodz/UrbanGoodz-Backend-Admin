@@ -14,7 +14,7 @@ function initializeDonutChart(hourlyCount, distanceWiseCount ,daywiseCount) {
         dataLabels: {
             enabled: false,
             style: {
-                colors: ['#005555', '#b9e0e0' ,'#91d9eb']
+                colors: ['#161616', '#b9e0e0' ,'#91d9eb']
             }
         },
         responsive: [{
@@ -25,9 +25,9 @@ function initializeDonutChart(hourlyCount, distanceWiseCount ,daywiseCount) {
                 },
             }
         }],
-        colors: ['#005555', '#111' ,'#91d9eb'],
+        colors: ['#161616', '#111' ,'#91d9eb'],
         fill: {
-            colors: ['#005555', '#b9e0e0' ,'#91d9eb']
+            colors: ['#161616', '#b9e0e0' ,'#91d9eb']
         },
         legend: {
             show: false
@@ -62,20 +62,20 @@ function initializeAreaChart(totalSell, commission, totalSubs, labels) {
                 toolbar: {
                     show: false
                 },
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             dataLabels: {
                 enabled: false,
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             stroke: {
                 curve: 'smooth',
                 width: 2,
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             fill: {
                 type: 'gradient',
-                colors: ['#76ffcd','#ff6d6d', '#005555'],
+                colors: ['#76ffcd','#ff6d6d', '#161616'],
             },
             xaxis: {
                 categories: labels

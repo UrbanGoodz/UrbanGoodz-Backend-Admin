@@ -37,7 +37,7 @@ class AdminPasswordResetMail extends Mailable
     {
         $local=  session()->get('local') ?? 'en';
         app()->setLocale($local);
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','admin')->where('email_type', 'forget_password')->first();
         $template=$data?$data->email_template:5;
         $url = $this->reset_url;

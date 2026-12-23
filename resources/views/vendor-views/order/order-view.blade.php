@@ -639,7 +639,7 @@
                         if($order->tax_status == 'included'){
                                 $total_tax_amount=0;
                             }
-                        $tax_included = \App\Models\BusinessSetting::where(['key'=>'tax_included'])->first() ?  \App\Models\BusinessSetting::where(['key'=>'tax_included'])->first()->value : 0;
+                        $tax_included = \App\Models\BusinessSetting::where(['key'=>'tax_included'])->first() ?  \App\Models\BusinessSetting::where(['key'=>'tax_included'])->first()?->value : 0;
 
                         $store_discount_amount = $order['store_discount_amount'];
 
@@ -672,7 +672,7 @@
                             if ($order?->store?->free_delivery) {
                                 $del_c = 0;
                             }
-                            $free_delivery_over = \App\Models\BusinessSetting::where('key', 'free_delivery_over')->first()->value;
+                            $free_delivery_over = \App\Models\BusinessSetting::where('key', 'free_delivery_over')->first()?->value;
                             if (isset($free_delivery_over)) {
                                 if ($free_delivery_over <= $product_price + $total_addon_price - $coupon_discount_amount - $store_discount_amount) {
                                     $del_c = 0;
@@ -842,7 +842,7 @@
 
                         <div class="card-body pt-3">
                             <!-- Order Status Flow Starts -->
-                            @php($order_delivery_verification = (bool) \App\Models\BusinessSetting::where(['key' => 'order_delivery_verification'])->first()->value)
+                            @php($order_delivery_verification = (bool) \App\Models\BusinessSetting::where(['key' => 'order_delivery_verification'])->first()?->value)
                             <div class="bg--secondary rounded p-10px">
                                 <div class="mb-0">
                                     <div class="row g-1">

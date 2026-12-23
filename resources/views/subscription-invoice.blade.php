@@ -138,7 +138,7 @@
             font-size: 13px;
             font-weight: 500;
             color: rgba(51, 66, 87, 1);
-            background: rgba(16, 121, 128, 0.08);
+            background: rgba(154, 91, 0, 0.08);
         }
 
         .__subscribe-table thead tr th:first-child {
@@ -323,7 +323,7 @@
                 </table>
             </div>
             <table><tr><td style="padding: 10px"></td></tr></table>
-            <table class="border-0 footer-table" style="text-align:center; background-color: rgba(16, 121, 128, 0.08)">
+            <table class="border-0 footer-table" style="text-align:center; background-color: rgba(154, 91, 0, 0.08)">
                 <tr>
                     <td style="padding: 10px;">
                         {{url('/') }}

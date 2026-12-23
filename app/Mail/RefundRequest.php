@@ -37,7 +37,7 @@ class RefundRequest extends Mailable
     {
         $order_id = $this->o_id;
         $order=Order::where('id', $order_id)->first();
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','admin')->where('email_type', 'refund_request')->first();
         $template=$data?$data->email_template:2;
         $user_name = $order->customer->f_name.' '.$order->customer->l_name;

@@ -4,7 +4,8 @@
 
 let editor = CKEDITOR.replace('ckeditor');
 
-editor.on( 'change', function( evt ) {
+// null when the page has no main message box
+editor?.on( 'change', function( evt ) {
     $('#mail-body').empty().html(evt.editor.getData());
 });
 

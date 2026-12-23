@@ -144,7 +144,7 @@
                                             <div class="modal-footer">
                                                 <a href="{{ $img }}" download class="btn btn-primary"
                                                     class="download-icon mt-3">
-                                                    <img src="{{ asset('/public/assets/admin/new-img/download-icon.svg') }}"
+                                                    <img src="{{ asset('/public/assets/admin/img/new-img/download-icon.svg') }}"
                                                         alt="">
                                                     {{ translate('messages.download') }}
                                                 </a>

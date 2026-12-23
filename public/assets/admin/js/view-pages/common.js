@@ -277,7 +277,7 @@ $(document).ready(function () {
 
     $(".onerror-image").each(function () {
         let defaultImage = $(this).data("onerror-image");
-        if ($(this).attr("src").endsWith("/")) {
+        if ($(this).attr("src")?.endsWith("/")) {
             $(this).attr("src", defaultImage);
         }
     });

@@ -59,12 +59,12 @@
                                 <div class="form-group col-sm-6 col-lg-4">
                                     <label class="input-label text-capitalize" for="maximum_delivery_time">{{translate('messages.approx_pickup_time')}}<span class="input-label-secondary" data-toggle="tooltip" data-placement="right" data-original-title="{{translate('Set_the_total_time_to_deliver_products.')}}"><img src="{{asset('/public/assets/admin/img/info-circle.svg')}}" alt="{{translate('Set_the_total_time_to_deliver_products.')}}"></span></label>
                                     <div class="input-group">
-                                        <input type="number" name="minimum_pickup_time" class="form-control" placeholder="Min: 10" value="{{explode('-',$store->delivery_time)[0]}}" data-toggle="tooltip" data-placement="top" data-original-title="{{translate('messages.minimum_delivery_time')}}">
-                                        <input type="number" name="maximum_pickup_time" class="form-control" placeholder="Max: 20" value="{{explode(' ',explode('-',$store->delivery_time)[1])[0]}}" data-toggle="tooltip" data-placement="top" data-original-title="{{translate('messages.maximum_delivery_time')}}">
+                                        <input type="number" name="minimum_pickup_time" class="form-control" placeholder="Min: 10" value="{{explode('-', $store->delivery_time.' - ')[0]}}" data-toggle="tooltip" data-placement="top" data-original-title="{{translate('messages.minimum_delivery_time')}}">
+                                        <input type="number" name="maximum_pickup_time" class="form-control" placeholder="Max: 20" value="{{explode(' ',explode('-', $store->delivery_time.' - ')[1])[0]}}" data-toggle="tooltip" data-placement="top" data-original-title="{{translate('messages.maximum_delivery_time')}}">
                                         <select name="pickup_time_type" class="form-control text-capitalize" id="" required>
-                                            <option value="min" {{explode(' ',explode('-',$store->delivery_time)[1])[1]=='min'?'selected':''}}>{{translate('messages.minutes')}}</option>
-                                            <option value="hours" {{explode(' ',explode('-',$store->delivery_time)[1])[1]=='hours'?'selected':''}}>{{translate('messages.hours')}}</option>
-                                            <option value="days" {{explode(' ',explode('-',$store->delivery_time)[1])[1]=='days'?'selected':''}}>{{translate('messages.days')}}</option>
+                                            <option value="min" {{explode(' ',explode('-', $store->delivery_time.' - ')[1])[1]=='min'?'selected':''}}>{{translate('messages.minutes')}}</option>
+                                            <option value="hours" {{explode(' ',explode('-', $store->delivery_time.' - ')[1])[1]=='hours'?'selected':''}}>{{translate('messages.hours')}}</option>
+                                            <option value="days" {{explode(' ',explode('-', $store->delivery_time.' - ')[1])[1]=='days'?'selected':''}}>{{translate('messages.days')}}</option>
                                         </select>
                                     </div>
                                 </div>

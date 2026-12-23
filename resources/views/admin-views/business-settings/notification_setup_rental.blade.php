@@ -35,7 +35,7 @@ active
 
             <!-- Title -->
             <div class="mb-3 d-flex align-items-start gap-2">
-                <img src="{{asset('public/assets/admin/img/bell-2.png')}}" alt="">
+                <img src="{{asset('public/assets/admin/img/notification.png')}}" alt="">
                 <div class="w-0 flex-grow mb-2">
                     {{ translate('From here you setup who can see what types of notification from') }} {{ $business_name }}
 

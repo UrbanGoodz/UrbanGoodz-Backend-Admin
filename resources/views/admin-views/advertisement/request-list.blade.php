@@ -16,7 +16,7 @@ active
 <div class="content container-fluid">
     <!-- Title -->
     <h1 class="page-header-title mb-3 d-flex align-items-center gap-2">
-        <img src="{{asset('public/assets/admin/img/advertisement.png')}}" alt="">
+        <img src="{{asset('public/assets/admin/img/advertisement-list.png')}}" alt="">
         {{ translate('messages.Advertisement_Requests') }}
         <span class="badge badge-soft-dark ml-2">{{ $count }}</span>
     </h1>
@@ -81,7 +81,7 @@ active
                             <td>{{ Str::limit($add->title, 20) }}</td>
                             <td>
                                 <a class="media align-items-center text-body" href="{{route('admin.store.view', $add?->store_id)}}">
-                                    <img class="avatar avatar-lg mr-3" src="{{ $add->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/food-default-image.png') }}" alt="">
+                                    <img class="avatar avatar-lg mr-3" src="{{ $add->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/2.png') }}" alt="">
                                     <div class="media-body">
                                         <h5 class="mb-0">{{ $add?->store?->name }}</h5>
                                         <small class="text-body">{{ $add?->store?->email }}</small>

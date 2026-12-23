@@ -36,7 +36,7 @@ class SubscriptionRenewOrShift extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         if($this->status == 'renew'){
 
             $data=EmailTemplate::where('type','store')->where('email_type', 'subscription-renew')->first();

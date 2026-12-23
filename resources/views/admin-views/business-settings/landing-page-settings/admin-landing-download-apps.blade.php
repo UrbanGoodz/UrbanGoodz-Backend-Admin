@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    @php($language=\App\Models\BusinessSetting::where('key','language')->first()->value ?? [])
+    @php($language=\App\Models\BusinessSetting::where('key','language')->first()?->value ?? [])
 
     @if($language)
         <ul class="nav nav-tabs mb-4 border-0">

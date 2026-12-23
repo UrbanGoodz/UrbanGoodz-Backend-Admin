@@ -36,7 +36,7 @@ class SubscriptionSuccessful extends Mailable
      */
     public function build()
     {
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
         $data=EmailTemplate::where('type','store')->where('email_type', 'subscription-successful')->first();
 
         $template=$data?$data->email_template:5;

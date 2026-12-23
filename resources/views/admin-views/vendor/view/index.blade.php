@@ -815,7 +815,7 @@
     <!-- Page level plugins -->
     <script src="{{ asset('public/assets/admin/js/file-preview/details-multiple-document-upload.js') }}"></script>
     <script
-        src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}&callback=initMap&libraries=marker&v=3.61">
+        src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}&callback=initMap&libraries=marker&v=3.61">
     </script>
     <script>
         "use strict";
@@ -838,7 +838,7 @@
         initMap();
 
         function initMap() {
-        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}"
+        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}"
 
             map = new google.maps.Map(document.getElementById("map"), {
                 zoom: 15,

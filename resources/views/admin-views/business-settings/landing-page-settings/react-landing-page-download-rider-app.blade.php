@@ -687,7 +687,7 @@
                                     <img width="180"
                                          src="{{ $download_rider_app_image?->value
     ? \App\CentralLogics\Helpers::get_full_url('download_rider_app_section', $download_rider_app_image->value, $download_rider_app_image->storage[0]?->value ?? 'public', 'aspect_1')
-    :asset('/public/assets/admin/img/400x400/rider-dirver.png') }}"
+    :asset('/public/assets/admin/img/400x400/deliveryman-dirver.png') }}"
                                          alt="Google Play" class="object-contain w-100 h-100">
                                 </div>
                                 <div class="mt-xl-0 mt-2 max-w-353px">
@@ -819,7 +819,6 @@
     <script>
         "use strict";
         $(document).ready(function () {
-            $('.ckeditor').ckeditor();
         });
     </script>
 @endpush

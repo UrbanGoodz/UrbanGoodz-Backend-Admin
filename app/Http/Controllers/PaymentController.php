@@ -105,7 +105,7 @@ class PaymentController extends Controller
 
         $payer = new Payer($customer['first_name'].' '.$customer['last_name'], $customer['email'], $customer['phone'], '');
 
-        $currency=BusinessSetting::where(['key'=>'currency'])->first()->value;
+        $currency=BusinessSetting::where(['key'=>'currency'])->first()?->value;
 
         $store_logo= BusinessSetting::where(['key' => 'logo'])->first();
         $additional_data = [

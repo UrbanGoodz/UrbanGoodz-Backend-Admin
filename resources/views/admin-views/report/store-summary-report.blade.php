@@ -389,7 +389,7 @@
             dataLabels: {
                 enabled: false,
                 style: {
-                    colors: ['#ffffff', '#ffffff', '#107980']
+                    colors: ['#ffffff', '#ffffff', '#9A5B00']
                 }
             },
             responsive: [{
@@ -400,9 +400,9 @@
                     },
                 }
             }],
-            colors: ['#107980', '#56B98F', '#111'],
+            colors: ['#9A5B00', '#56B98F', '#111'],
             fill: {
-                colors: ['#107980', '#56B98F', '#E5F5F1']
+                colors: ['#9A5B00', '#56B98F', '#E5F5F1']
             },
             legend: {
                 show: false

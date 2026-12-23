@@ -72,7 +72,7 @@ class WalletController extends Controller
         }
 
         $digital_payment = Helpers::get_business_settings('digital_payment');
-        if ($digital_payment['status'] == 0) {
+        if (($digital_payment['status'] ?? 0) == 0) {
             return response()->json(['errors' => ['message' => 'digital_payment_is_disable']], 403);
         }
 
@@ -106,7 +106,7 @@ class WalletController extends Controller
             ''
         );
 
-        $currency = BusinessSetting::where(['key' => 'currency'])->first()->value;
+        $currency = BusinessSetting::where(['key' => 'currency'])->first()?->value;
         $store_logo = BusinessSetting::where(['key' => 'logo'])->first();
         $additional_data = [
             'business_name' => BusinessSetting::where(['key' => 'business_name'])->first()?->value,

@@ -301,8 +301,8 @@ class Helpers
         $data['schedule_order'] = $data->store->schedule_order;
         $data['rating_count'] = (int) ($data->rating ? array_sum(json_decode($data->rating, true)) : 0);
         $data['avg_rating'] = (float) ($data->avg_rating ? $data->avg_rating : 0);
-        $data['min_delivery_time'] = (int) explode('-', $data->store->delivery_time)[0] ?? 0;
-        $data['max_delivery_time'] = (int) explode('-', $data->store->delivery_time)[1] ?? 0;
+        $data['min_delivery_time'] = (int) (explode('-', (string) $data->store->delivery_time)[0] ?? 0);
+        $data['max_delivery_time'] = (int) (explode('-', (string) $data->store->delivery_time)[1] ?? 0);
         $data['common_condition_id'] = (int) $data->pharmacy_item_details?->common_condition_id ?? 0;
         $data['brand_id'] = (int) $data->ecommerce_item_details?->brand_id ?? 0;
         $data['is_basic'] = (int) $data->pharmacy_item_details?->is_basic ?? 0;
@@ -442,8 +442,8 @@ class Helpers
 
 
                 $item['recommended'] = (int) $item->recommended;
-                $item['min_delivery_time'] = (int) explode('-', $item?->store?->delivery_time)[0] ?? 0;
-                $item['max_delivery_time'] = (int) explode('-', $item?->store?->delivery_time)[1] ?? 0;
+                $item['min_delivery_time'] = (int) (explode('-', (string) ($item?->store?->delivery_time))[0] ?? 0);
+                $item['max_delivery_time'] = (int) (explode('-', (string) ($item?->store?->delivery_time))[1] ?? 0);
                 $item['common_condition_id'] = (int) $item->pharmacy_item_details?->common_condition_id ?? 0;
                 $item['brand_id'] = (int) $item->ecommerce_item_details?->brand_id ?? 0;
                 $item['is_basic'] = (int) $item->pharmacy_item_details?->is_basic ?? 0;
@@ -552,8 +552,8 @@ class Helpers
             $data['avg_rating'] = (float) $reviewsInfo?->average ?? 0;
 
 
-            $data['min_delivery_time'] = (int) explode('-', $data->store->delivery_time)[0] ?? 0;
-            $data['max_delivery_time'] = (int) explode('-', $data->store->delivery_time)[1] ?? 0;
+            $data['min_delivery_time'] = (int) (explode('-', (string) $data->store->delivery_time)[0] ?? 0);
+            $data['max_delivery_time'] = (int) (explode('-', (string) $data->store->delivery_time)[1] ?? 0);
             $data['common_condition_id'] = (int) $data->pharmacy_item_details?->common_condition_id ?? 0;
             $data['brand_id'] = (int) $data->ecommerce_item_details?->brand_id ?? 0;
             $data['is_basic'] = (int) $data->pharmacy_item_details?->is_basic ?? 0;
@@ -1162,8 +1162,8 @@ class Helpers
                     $item['store_lng'] = $item['store']['longitude'];
                     $item['store_logo'] = $item['store']['logo'];
                     $item['store_logo_full_url'] = $item['store']['logo_full_url'];
-                    $item['min_delivery_time'] = (int) explode('-', $item['store']['delivery_time'])[0] ?? 0;
-                    $item['max_delivery_time'] = (int) explode('-', $item['store']['delivery_time'])[1] ?? 0;
+                    $item['min_delivery_time'] = (int) (explode('-', (string) ($item['store']['delivery_time']))[0] ?? 0);
+                    $item['max_delivery_time'] = (int) (explode('-', (string) ($item['store']['delivery_time']))[1] ?? 0);
 
                     $item['vendor_id'] = $item['store']['vendor_id'];
                     $item['chat_permission'] = $item['store']['chat_permission'] ?? 0;
@@ -1195,8 +1195,8 @@ class Helpers
 
                 $item['delivery_address'] = is_array($item->delivery_address )? $item->delivery_address : json_decode($item->delivery_address, true);
                 $item['details_count'] = (int) $item->details->count();
-                $item['min_delivery_time'] = $item->store ? (int) explode('-', $item->store?->delivery_time)[0] ?? 0 : 0;
-                $item['max_delivery_time'] = $item->store ? (int) explode('-', $item->store?->delivery_time)[1] ?? 0 : 0;
+                $item['min_delivery_time'] = $item->store ? (int) (explode('-', (string) ($item->store?->delivery_time))[0] ?? 0) : 0;
+                $item['max_delivery_time'] = $item->store ? (int) (explode('-', (string) ($item->store?->delivery_time))[1] ?? 0) : 0;
 
                 unset($item['details']);
                 array_push($storage, $item);
@@ -1211,8 +1211,8 @@ class Helpers
                 $data['store_lng'] = $data['store']['longitude'];
                 $data['store_logo'] = $data['store']['logo'];
                 $data['store_logo_full_url'] = $data['store']['logo_full_url'];
-                $data['min_delivery_time'] = $data['store'] ? (int) explode('-', $data['store']['delivery_time'])[0] ?? 0 : 0;
-                $data['max_delivery_time'] = $data['store'] ? (int) explode('-', $data['store']['delivery_time'])[1] ?? 0 : 0;
+                $data['min_delivery_time'] = $data['store'] ? (int) (explode('-', (string) ($data['store']['delivery_time']))[0] ?? 0) : 0;
+                $data['max_delivery_time'] = $data['store'] ? (int) (explode('-', (string) ($data['store']['delivery_time']))[1] ?? 0) : 0;
                 $data['vendor_id'] = $data['store']['vendor_id'];
                 $data['chat_permission'] = $data['store']['chat_permission'] ?? 0;
                 $data['review_permission'] = $data['store']['review_permission'] ?? 0;
@@ -3581,7 +3581,7 @@ class Helpers
 
         try {
             if ($response_body['is_valid'] && $response_body['result']['item']['id'] == env('REACT_APP_KEY')) {
-                $previous_active = json_decode(BusinessSetting::where('key', 'app_activation')->first()->value ?? '[]');
+                $previous_active = json_decode(BusinessSetting::where('key', 'app_activation')->first()?->value ?? '[]');
                 $found = 0;
                 foreach ($previous_active as $key => $item) {
                     if ($item->software_id == env('REACT_APP_KEY')) {
@@ -3869,7 +3869,7 @@ class Helpers
             'module' => asset('public/assets/admin/img/100x100/2.jpg'),
             'parcel_category' => asset('/public/assets/admin/img/400x400/img2.jpg'),
             'favicon' => asset('/public/assets/admin/img/favicon.png'),
-            'seller' => asset('public/assets/back-end/img/160x160/img1.jpg'),
+            'seller' => asset('public/assets/admin/img/160x160/img1.jpg'),
             'upload_placeholder' => asset('/public/assets/admin/img/upload-placeholder.png'),
             'payment_modules/gateway_image' => asset('/public/assets/admin/img/payment/placeholder.png'),
             'email_template' => asset('/public/assets/admin/img/blank1.png'),

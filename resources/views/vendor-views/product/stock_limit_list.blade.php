@@ -34,7 +34,7 @@
                         <!-- End Search -->
                     </form>
                     <!-- Unfold -->
-                    @if ($store_data->module->module_type == 'food' && $toggle_veg_non_veg)
+                    @if ($store_data->module->module_type == 'food' && config('toggle_veg_non_veg'))
                     <div class="col-sm-auto mb-1 mb-sm-0">
                         <select name="type" data-url="{{url()->full()}}" data-filter="type" data-placeholder="{{translate('messages.all')}}" class="form-control h--37px set-filter">
                             <option value="all" {{$type=='all'?'selected':''}}>{{translate('messages.all')}}</option>

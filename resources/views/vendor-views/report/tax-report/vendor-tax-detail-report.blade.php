@@ -306,7 +306,6 @@
 @endsection
 
 @push('script_2')
-    <script src="{{ asset('public/assets/admin') }}/js/offcanvas.js"></script>
     <script>
         "use strict";
 

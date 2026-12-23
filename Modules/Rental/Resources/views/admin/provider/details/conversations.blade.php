@@ -69,5 +69,5 @@
 @endsection
 
 @push('script_2')
-<script src="{{asset('Modules/Rental/public/assets/js/admin/view-pages/provi-conversation.js')}}"></script>
+<script src="{{asset('Modules/Rental/public/assets/js/admin/view-pages/provider-conversation.js')}}"></script>
 @endpush

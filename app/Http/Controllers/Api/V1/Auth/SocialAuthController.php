@@ -86,7 +86,7 @@ class SocialAuthController extends Controller
                     if ($request->ref_code) {
                         $checkRefCode = $request->ref_code;
                         $referar_user = User::where('ref_code', '=', $checkRefCode)->first();
-                        $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+                        $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
                         if ($ref_status != '1') {
                             $errors = [];
                             array_push($errors, ['code' => 'ref_code', 'message' => translate('messages.referer_disable')]);
@@ -141,8 +141,8 @@ class SocialAuthController extends Controller
                 'phone' => $user->phone,
                 'password' => $user->phone
             ];
-            $customer_verification = BusinessSetting::where('key','customer_verification')->first()->value;
-            $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()->value??0;
+            $customer_verification = BusinessSetting::where('key','customer_verification')->first()?->value;
+            $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()?->value??0;
             if (auth()->attempt($data)) {
                 $token = auth()->user()->createToken('RestaurantCustomerAuth')->accessToken;
                 if(!auth()->user()->status)
@@ -284,7 +284,7 @@ class SocialAuthController extends Controller
                     if ($request->ref_code) {
                         $checkRefCode = $request->ref_code;
                         $referar_user = User::where('ref_code', '=', $checkRefCode)->first();
-                        $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()->value;
+                        $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
                         if ($ref_status != '1') {
                             $errors = [];
                             array_push($errors, ['code' => 'ref_code', 'message' => translate('messages.referer_disable')]);
@@ -338,8 +338,8 @@ class SocialAuthController extends Controller
                 'phone' => $user->phone,
                 'password' => $user->social_id
             ];
-            $customer_verification = BusinessSetting::where('key','customer_verification')->first()->value;
-            $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()->value??0;
+            $customer_verification = BusinessSetting::where('key','customer_verification')->first()?->value;
+            $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()?->value??0;
             if (auth()->loginUsingId($user->id)) {
                 $token = auth()->user()->createToken('RestaurantCustomerAuth')->accessToken;
                 if(!auth()->user()->status)
@@ -549,8 +549,8 @@ class SocialAuthController extends Controller
             return response()->json(['token' => null, 'is_phone_verified'=>0], 200);
         }
 
-        $customer_verification = BusinessSetting::where('key','customer_verification')->first()->value;
-        $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()->value??0;
+        $customer_verification = BusinessSetting::where('key','customer_verification')->first()?->value;
+        $firebase_otp_verification = BusinessSetting::where('key', 'firebase_otp_verification')->first()?->value??0;
         if (auth()->loginUsingId($user->id)) {
             $token = auth()->user()->createToken('RestaurantCustomerAuth')->accessToken;
             if(!auth()->user()->status)

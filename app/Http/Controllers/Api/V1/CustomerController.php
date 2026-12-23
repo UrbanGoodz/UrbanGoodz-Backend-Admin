@@ -406,8 +406,8 @@ class CustomerController extends Controller
         $module = $unpaidOrder->module;
         $moduleZone = $module?->zones()?->where('zone_id', $zone->id)?->first();
         $maxCodAmount = $moduleZone?->pivot?->maximum_cod_order_amount ?? 0;
-        $isCashOnDelivery = (Helpers::get_business_settings('cash_on_delivery')['status'] && $zone->cash_on_delivery) ?? false ;
-        $isDigitalPayment = (Helpers::get_business_settings('digital_payment')['status'] && $zone->digital_payment) ?? false ;
+        $isCashOnDelivery = ((Helpers::get_business_settings('cash_on_delivery')['status'] ?? 0) && $zone->cash_on_delivery) ?? false ;
+        $isDigitalPayment = ((Helpers::get_business_settings('digital_payment')['status'] ?? 0) && $zone->digital_payment) ?? false ;
         $isOfflinePayment = (Helpers::get_business_settings('offline_payment_status') == 1 && $zone->offline_payment) ?? false ;
 
 

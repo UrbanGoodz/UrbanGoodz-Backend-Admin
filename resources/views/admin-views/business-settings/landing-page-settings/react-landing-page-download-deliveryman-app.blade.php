@@ -819,7 +819,6 @@
     <script>
         "use strict";
         $(document).ready(function () {
-            $('.ckeditor').ckeditor();
         });
     </script>
 @endpush

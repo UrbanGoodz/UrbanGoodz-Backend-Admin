@@ -657,6 +657,8 @@
 
             const initStoreSelect = function () {
                 const $storeSelect = $('#store_id');
+                // On the seller's own report this is a hidden field, not a list to pick from.
+                if (!$storeSelect.is('select')) return;
 
                 if ($storeSelect.hasClass('select2-hidden-accessible')) {
                     $storeSelect.select2('destroy');

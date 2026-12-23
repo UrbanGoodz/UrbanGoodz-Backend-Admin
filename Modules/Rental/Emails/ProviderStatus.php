@@ -37,7 +37,7 @@ class ProviderStatus extends Mailable
     public function build()
     {
 
-        $company_name = BusinessSetting::where('key', 'business_name')->first()->value;
+        $company_name = BusinessSetting::where('key', 'business_name')->first()?->value;
 
         $status = $this->status;
         if($status == 'suspended'){

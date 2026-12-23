@@ -146,7 +146,7 @@
         @elseif($tableName && Schema::hasTable($tableName))
         <div class="card mt-3">
             <div class="card-body text-center py-5">
-                <img src="{{ asset('assets/admin/img/empty.png') }}" alt="Empty" style="max-height: 120px;">
+                <img src="{{ asset('public/assets/admin/img/empty.png') }}" alt="Empty" style="max-height: 120px;">
                 <h5 class="mt-3">{{ translate('No records found') }}</h5>
                 <p class="text-muted">{{ translate('This module has no data yet. Configure and add records to see them here.') }}</p>
             </div>
