@@ -357,7 +357,7 @@
                                                                     <i class="tio-info-outined"></i>
                                                                 </span>
                                                             </label>
-                                                            <input type="text" maxlength="50" data-id="mail-copyright" name="copyright_text[]"  placeholder="{{ translate('Ex:_Copyright_2023_Stackfood._All_right_reserved')}}" class="form-control" value="{{ $data?->getRawOriginal('copyright_text') }}">
+                                                            <input type="text" maxlength="50" data-id="mail-copyright" name="copyright_text[]"  placeholder="{{ translate('Ex:_Copyright_2023_Urban_Goodz._All_right_reserved')}}" class="form-control" value="{{ $data?->getRawOriginal('copyright_text') }}">
                                                         </div>
                                                     @foreach(json_decode($language) as $lang)
                                                     <?php
@@ -378,7 +378,7 @@
                                                                     <i class="tio-info-outined"></i>
                                                                 </span>
                                                             </label>
-                                                            <input type="text" maxlength="50" name="copyright_text[]"  placeholder="{{ translate('Ex:_Copyright_2023_Stackfood._All_right_reserved')}}" class="form-control" value="{{ $translate[$lang]['copyright_text']??'' }}">
+                                                            <input type="text" maxlength="50" name="copyright_text[]"  placeholder="{{ translate('Ex:_Copyright_2023_Urban_Goodz._All_right_reserved')}}" class="form-control" value="{{ $translate[$lang]['copyright_text']??'' }}">
                                                         </div>
                                                     @endforeach
                                                 @else
@@ -389,7 +389,7 @@
                                                             <i class="tio-info-outined"></i>
                                                         </span>
                                                     </label>
-                                                    <input type="text" maxlength="50"  placeholder="{{ translate('Ex:_Copyright_2023_Stackfood._All_right_reserved')}}"class="form-control" name="copyright_text[]" value="">
+                                                    <input type="text" maxlength="50"  placeholder="{{ translate('Ex:_Copyright_2023_Urban_Goodz._All_right_reserved')}}"class="form-control" name="copyright_text[]" value="">
                                                 </div>
                                                 @endif
                                             </div>
