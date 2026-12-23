@@ -68,9 +68,9 @@ class ServicesMarketplaceReleaseContractTest extends TestCase
      */
     public function test_admin_approval_reports_incomplete_onboarding_without_blocking(): void
     {
-        $controller = file_get_contents(app_path(
-            'Http/Controllers/Api/V1/Admin/ServiceBookingController.php'
-        ));
+        // The checks live in the service shared by the admin API and admin web panel.
+        $controller = file_get_contents(app_path('Http/Controllers/Api/V1/Admin/ServiceBookingController.php'))
+            .file_get_contents(app_path('Services/ServiceBookings/ServiceProviderAccountService.php'));
 
         // Every prerequisite is still inspected.
         $this->assertStringContainsString('$provider->submitted_at', $controller);
