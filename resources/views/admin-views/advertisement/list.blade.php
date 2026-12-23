@@ -50,7 +50,7 @@ active
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="page-header-title d-flex align-items-center gap-2">
-            <img src="{{asset('public/assets/admin/img/advertisement.png')}}" alt="">
+            <img src="{{asset('public/assets/admin/img/advertisement-list.png')}}" alt="">
             {{ translate('messages.Ads_list') }}
             <span class="badge badge-soft-dark ml-2">{{ $adds->total() }}</span>
         </h1>
@@ -113,7 +113,7 @@ active
                             <td>{{ Str::limit($add->title, 20) }}</td>
                             <td>
                                 <a class="media align-items-center text-body" href="{{route('admin.store.view', $add?->store_id)}}">
-                                    <img class="avatar avatar-lg mr-3" src="{{ $add->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/food-default-image.png') }}" alt="">
+                                    <img class="avatar avatar-lg mr-3" src="{{ $add->store['logo_full_url'] ?? asset('public/assets/admin/img/100x100/2.png') }}" alt="">
                                     <div class="media-body">
                                         <h5 class="mb-0">{{ $add?->store?->name }}</h5>
                                         <small class="text-body">{{ $add?->store?->email }}</small>
@@ -144,7 +144,7 @@ active
                             <td>
                                 @if ( in_array($add->status ,['denied','expired']) || $add->active == 0)
                                 <div class="d-flex align-items-center gap-2 ml-3" data-toggle="tooltip" title="{{ translate('Expired & Denied ads has no priority.') }}">
-                                    <span>{{  translate('N/A') }}</span> <img src="{{asset('public/assets/admin/img/na.png')}}" alt="">
+                                    <span>{{  translate('N/A') }}</span>
                                 </div>
                                 @else
 

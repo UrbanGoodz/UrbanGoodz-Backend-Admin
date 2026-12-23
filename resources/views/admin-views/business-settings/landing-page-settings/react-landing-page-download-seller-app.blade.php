@@ -672,7 +672,6 @@
     <script>
         "use strict";
         $(document).ready(function () {
-            $('.ckeditor').ckeditor();
         });
 
         document.addEventListener('DOMContentLoaded', function () {

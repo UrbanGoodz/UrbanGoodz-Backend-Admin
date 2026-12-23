@@ -20,13 +20,13 @@ active
         </div>
         @php
             $delivery_time_start = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode('-', $store->delivery_time)[0]
+                ? explode('-', $store->delivery_time.' - ')[0]
                 : 10;
             $delivery_time_end = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode(' ', explode('-', $store->delivery_time)[1])[0]
+                ? explode(' ', explode('-', $store->delivery_time.' - ')[1])[0]
                 : 30;
             $delivery_time_type = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode(' ', explode('-', $store->delivery_time)[1])[1]
+                ? explode(' ', explode('-', $store->delivery_time.' - ')[1])[1]
                 : 'min';
         @endphp
         @php($language = \App\CentralLogics\Helpers::get_business_settings('language'))

@@ -655,10 +655,11 @@ if (in_array(config('module.current_module_type'), config('module.module_type'))
                 appId: "{{isset($fcm_credentials['appId']) ? $fcm_credentials['appId'] : ''}}",
                 measurementId: "{{isset($fcm_credentials['measurementId']) ? $fcm_credentials['measurementId'] : ''}}"
             };
-            firebase.initializeApp(firebaseConfig);
-            const messaging = firebase.messaging();
+            // Push is optional: without saved Firebase settings the rest of the page must still work.
+            const messaging = firebaseConfig.projectId ? (firebase.initializeApp(firebaseConfig), firebase.messaging()) : null;
 
             function startFCM() {
+                if (!messaging) return;
                 messaging
                     .requestPermission()
                     .then(function () {
@@ -755,7 +756,7 @@ if (in_array(config('module.current_module_type'), config('module.module_type'))
             let admin_role_id = null;
 
             @php($order_notification_type = \App\CentralLogics\Helpers::get_business_settings('order_notification_type') ?? 'manual')
-            messaging.onMessage(function (payload) {
+            messaging?.onMessage(function (payload) {
                 console.log(payload.data)
                 if (payload.data.order_id && payload.data.type == "order_request") {
                     @php($admin_order_notification = \App\CentralLogics\Helpers::get_business_settings('admin_order_notification') ?? 0)

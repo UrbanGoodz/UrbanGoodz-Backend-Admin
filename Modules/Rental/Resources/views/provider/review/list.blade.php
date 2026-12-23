@@ -18,7 +18,7 @@
         <!-- Page Heading -->
         <!-- Card -->
         <div class="card">
-            @php($store_review_reply = App\Models\BusinessSetting::where('key' , 'store_review_reply')->first()->value ?? 0)
+            @php($store_review_reply = App\Models\BusinessSetting::where('key' , 'store_review_reply')->first()?->value ?? 0)
             <div class="card-header flex-wrap py-2 border-0">
                 <div class="d-flex align-items-center gap-2 mb-2">
                     <h4 class="mb-0">{{ translate('reviews') }}</h4>

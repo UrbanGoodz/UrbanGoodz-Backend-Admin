@@ -371,7 +371,7 @@
 
     <!-- Card -->
     <div class="card">
-        @php($store_review_reply = App\Models\BusinessSetting::where('key', 'store_review_reply')->first()->value ?? 0)
+        @php($store_review_reply = App\Models\BusinessSetting::where('key', 'store_review_reply')->first()?->value ?? 0)
         <!-- Table -->
         <div class="table-responsive datatable-custom">
             <table id="columnSearchDatatable"

@@ -1,5 +1,5 @@
 <?php
-$company_name = App\Models\BusinessSetting::where('key', 'business_name')->first()->value;
+$company_name = App\Models\BusinessSetting::where('key', 'business_name')->first()?->value;
 ?>
 <table class="main-table">
     <tbody>

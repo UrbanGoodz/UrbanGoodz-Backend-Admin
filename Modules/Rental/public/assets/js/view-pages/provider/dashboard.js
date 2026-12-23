@@ -15,20 +15,20 @@ function initializeAreaChart(initialCommission, initialLabels) {
             toolbar: {
                 show: false
             },
-            colors: ['#76ffcd', '#ff6d6d', '#005555'],
+            colors: ['#76ffcd', '#ff6d6d', '#161616'],
         },
         dataLabels: {
             enabled: false,
-            colors: ['#76ffcd', '#ff6d6d', '#005555'],
+            colors: ['#76ffcd', '#ff6d6d', '#161616'],
         },
         stroke: {
             curve: 'smooth',
             width: 2,
-            colors: ['#76ffcd', '#ff6d6d', '#005555'],
+            colors: ['#76ffcd', '#ff6d6d', '#161616'],
         },
         fill: {
             type: 'gradient',
-            colors: ['#76ffcd', '#ff6d6d', '#005555'],
+            colors: ['#76ffcd', '#ff6d6d', '#161616'],
         },
         xaxis: {
             categories: initialLabels

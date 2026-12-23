@@ -1,6 +1,6 @@
 @extends('layouts.admin.app')
 
-@section('title', \App\Models\BusinessSetting::where(['key' => 'business_name'])->first()->value ?? translate('messages.dashboard'))
+@section('title', \App\Models\BusinessSetting::where(['key' => 'business_name'])->first()?->value ?? translate('messages.dashboard'))
 
 @push('css_or_js')
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -470,7 +470,7 @@
 <!-- Apex Charts -->
 
 <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key={{\App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value}}&callback=initialize&libraries=drawing,places,marker&v=3.61"></script>
+    src="https://maps.googleapis.com/maps/api/js?key={{\App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value}}&callback=initialize&libraries=drawing,places,marker&v=3.61"></script>
 
 <script>
     "use strict";
@@ -517,13 +517,13 @@
 
     function initialize() {
         @php($default_location = \App\Models\BusinessSetting::where('key', 'default_location')->first())
-        @php($default_location = $default_location->value ? json_decode($default_location->value, true) : 0)
+        @php($default_location = $default_location?->value ? json_decode($default_location->value, true) : 0)
         var myLatlng = {
             lat: {{ $default_location ? $default_location['lat'] : '29.7604' }},
             lng: {{ $default_location ? $default_location['lng'] : '-95.3698' }}
             };
         var dmbounds = new google.maps.LatLngBounds(null);
-        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}"
+        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}"
 
         var myOptions = {
             zoom: 13,
@@ -590,13 +590,13 @@
     @if(addon_published_status('RideShare'))
     function initializeRiderMap() {
         @php($default_location = \App\Models\BusinessSetting::where('key', 'default_location')->first())
-        @php($default_location = $default_location->value ? json_decode($default_location->value, true) : 0)
+        @php($default_location = $default_location?->value ? json_decode($default_location->value, true) : 0)
         var myLatlng = {
             lat: {{ $default_location ? $default_location['lat'] : '29.7604' }},
             lng: {{ $default_location ? $default_location['lng'] : '-95.3698' }}
             };
         var riderBounds = new google.maps.LatLngBounds(null);
-        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}"
+        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}"
 
         var myOptions = {
             zoom: 13,
@@ -844,10 +844,10 @@
             curve: 'straight',
             width: 2,
         },
-        colors: ['#107980'],
+        colors: ['#9A5B00'],
         fill: {
             type: 'gradient',
-            colors: ['#107980'],
+            colors: ['#9A5B00'],
         },
         xaxis: {
             //   type: 'datetime',

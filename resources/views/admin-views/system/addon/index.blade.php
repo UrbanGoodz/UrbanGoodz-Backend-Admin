@@ -86,7 +86,7 @@
                             <div class="mt-5 card px-3 py-2 d--none" id="progress-bar">
                                 <div class="d-flex flex-wrap align-items-center gap-3">
                                     <div class="">
-                                        <img width="24" src="{{asset('/public/assets/admin/img/zip.png')}}" alt="">
+                                        <img width="24" src="{{asset('/public/assets/admin/img/folder.png')}}" alt="">
                                     </div>
                                     <div class="flex-grow-1 text-start">
                                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -195,7 +195,7 @@
                                             </div>
                                             <div class="modal-body px-4 pt-0 px-sm-5 text-center">
                                                 <div class="mb-3 text-center">
-                                                    <img width="75" src="{{asset('public/assets/admin/img/shift.png')}}" alt="">
+                                                    <img width="75" src="{{asset('public/assets/admin/img/1folder.png')}}" alt="">
                                                 </div>
 
                                                 <h3>{{ translate('are_you_sure?') }}</h3>
@@ -253,7 +253,7 @@
 @endsection
 
 @push('script_2')
-<script href="{{ asset('public/assets/admin/vendor/swiper/swiper-bundle.min.js')}}"></script>
+<script src="{{ asset('public/assets/admin/vendor/swiper/swiper-bundle.min.js')}}"></script>
 
 <script>
     $("img.svg").each(function () {

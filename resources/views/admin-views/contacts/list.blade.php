@@ -12,7 +12,7 @@
             <!-- Page Title -->
             <div class="mb-3">
                 <h2 class="h1 mb-0 text-capitalize d-flex align-items-center gap-2">
-                    <img width="20" src="{{asset('/public/assets/back-end/img/message.png')}}" alt="">
+                    <img width="20" src="{{asset('/public/assets/admin/img/new-img/message-icon.svg')}}" alt="">
                     {{translate('messages.all_message_lists')}}
                 </h2>
             </div>

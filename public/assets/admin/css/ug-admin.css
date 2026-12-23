@@ -730,3 +730,66 @@ table.dataTable tbody tr:hover {
 .page-header-title {
   color: var(--ug-black) !important;
 }
+
+/* ---- Sidebar menus: readable names, no dark block behind sub-menus ---- */
+.navbar-vertical .nav-sub {
+  background: transparent !important;
+}
+.navbar-vertical .nav-sub .nav-link .text-truncate {
+  color: inherit !important;
+}
+.navbar-vertical .nav-sub .nav-link.active,
+.navbar-vertical .nav-sub .active > .nav-link {
+  background: rgba(var(--ug-orange-rgb), .08) !important;
+}
+.navbar-vertical .nav-link .text-truncate {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* ---- Badges ---- */
+.badge-soft-primary,
+.badge-soft-info {
+  border-color: rgba(var(--ug-orange-rgb), .45) !important;
+}
+
+/* ---- Keyboard focus: always visible, always brand ---- */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #9A5B00 !important;
+  outline-offset: 2px;
+}
+
+/* ---- Phones: the search box pushed Modules and language off the screen ---- */
+@media (max-width: 767.98px) {
+  #header .ug-command-trigger {
+    width: 44px;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  #header .ug-command-trigger span {
+    display: none;
+  }
+  #header .nav-item.w-xxl-280px {
+    width: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Row action buttons carry both .btn--primary and an outline class: white icon on white. */
+.action-btn.btn-outline-primary:not(:hover) i {
+  color: #9A5B00 !important;
+}

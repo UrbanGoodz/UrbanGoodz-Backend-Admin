@@ -199,7 +199,7 @@
                                         <div class="mt-5 card px-3 py-2 d--none" id="progress-bar">
                                             <div class="d-flex flex-wrap align-items-center gap-3">
                                                 <div class="">
-                                                    <img width="24" src="{{asset('/public/assets/admin/img/zip.png')}}"
+                                                    <img width="24" src="{{asset('/public/assets/admin/img/folder.png')}}"
                                                         alt="">
                                                 </div>
                                                 <div class="flex-grow-1 text-start">

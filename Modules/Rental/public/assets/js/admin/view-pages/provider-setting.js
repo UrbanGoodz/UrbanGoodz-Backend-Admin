@@ -56,7 +56,7 @@ $(document).on('click', '.delete-schedule', function () {
         type: 'warning',
         showCancelButton: true,
         cancelButtonColor: 'default',
-        confirmButtonColor: '#00868F',
+        confirmButtonColor: '#9A5B00',
         cancelButtonText: $('#buttonNo').data('no'),
         confirmButtonText: $('#buttonYes').data('yes'),
         reverseButtons: true

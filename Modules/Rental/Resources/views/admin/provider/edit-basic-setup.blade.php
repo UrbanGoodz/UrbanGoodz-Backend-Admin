@@ -24,13 +24,13 @@
         </div>
         @php
             $delivery_time_start = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode('-', $store->delivery_time)[0]
+                ? explode('-', $store->delivery_time.' - ')[0]
                 : 10;
             $delivery_time_end = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode(' ', explode('-', $store->delivery_time)[1])[0]
+                ? explode(' ', explode('-', $store->delivery_time.' - ')[1])[0]
                 : 30;
             $delivery_time_type = preg_match('([0-9]+[\-][0-9]+\s[min|hours|days])', $store->delivery_time ?? '')
-                ? explode(' ', explode('-', $store->delivery_time)[1])[1]
+                ? explode(' ', explode('-', $store->delivery_time.' - ')[1])[1]
                 : 'min';
         @endphp
         @php($language = \App\Models\BusinessSetting::where('key', 'language')->first())
@@ -580,7 +580,7 @@
     </div>
 
     @php($default_location = \App\Models\BusinessSetting::where('key', 'default_location')->first())
-    @php($default_location = $default_location->value ? json_decode($default_location->value, true) : 0)
+    @php($default_location = $default_location?->value ? json_decode($default_location->value, true) : 0)
     <div class="d-none" id="data-set"
             data-admin-zone-id="{{auth('admin')->user()->zone_id}}"
 
@@ -609,7 +609,7 @@
 
     <script src="{{ asset('public/assets/admin/js/spartan-multi-image-picker.js') }}"></script>
     <script
-        src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}&libraries=drawing,places&v=3.45.8">
+        src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}&libraries=drawing,places&v=3.45.8">
     </script>
     <script src="{{asset('Modules/Rental/public/assets/js/admin/view-pages/provider-edit.js')}}"></script>
 

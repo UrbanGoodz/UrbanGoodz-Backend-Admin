@@ -13,7 +13,7 @@ active
 active
 @endsection
 @push('css_or_js')
-    <link rel="stylesheet" type="text/css" href="{{asset('public/assets/admin/css/daterangepicker.css')}}"/>
+    <link rel="stylesheet" type="text/css" href="{{asset('public/assets/admin/vendor/daterangepicker/daterangepicker.css')}}"/>
 @endpush
 
 @section('content')
@@ -22,7 +22,7 @@ active
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
         <div>
             <h1 class="page-header-title mb-1 d-flex align-items-center gap-2">
-                {{-- <img src="{{asset('public/assets/admin/img/advertisement.png')}}" alt=""> --}}
+                {{-- <img src="{{asset('public/assets/admin/img/advertisement-list.png')}}" alt=""> --}}
                 {{ translate('Advertisement ID') }} #{{ $advertisement->id }}
             </h1>
             <p class="d-flex gap-2 align-items-center mb-0">

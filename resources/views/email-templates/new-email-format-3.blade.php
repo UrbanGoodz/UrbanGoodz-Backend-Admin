@@ -43,7 +43,7 @@ $site_direction = \App\CentralLogics\Helpers::system_default_direction();
         }
 
         :root {
-            --base: #006161
+            --base: #161616
         }
 
         .main-table {

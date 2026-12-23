@@ -1,6 +1,6 @@
 
 <div class="row">
-    @php($address = \App\Models\BusinessSetting::where(['key' => 'address'])->first()->value)
+    @php($address = \App\Models\BusinessSetting::where(['key' => 'address'])->first()?->value)
     <table>
         <thead>
             <tr>

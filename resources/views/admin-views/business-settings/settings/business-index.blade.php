@@ -125,7 +125,7 @@
                                                         class="form-control  js-select2-custom">
                                                         @foreach (\App\CentralLogics\Helpers::getCountries() as $countryCode => $countryName)
                                                             <option value="{{ $countryCode }}"
-                                                                {{ $countryCode == $country->value ? 'selected' : '' }}>
+                                                                {{ $countryCode == $country?->value ? 'selected' : '' }}>
                                                                 {{ $countryName }}</option>
                                                         @endforeach
                                                     </select>
@@ -1093,14 +1093,14 @@
 </script>
 
 <script
-    src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}&libraries=places,marker&v=3.61">
+    src="https://maps.googleapis.com/maps/api/js?key={{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}&libraries=places,marker&v=3.61">
     </script>
 <script>
     "use strict";
 
     @php($language = \App\Models\BusinessSetting::where('key', 'language')->first())
     @php($language = $language->value ?? null)
-    let language = <?php echo $language; ?>;
+    let language = {!! json_encode($language ? json_decode($language, true) : []) !!};
     $('[id=language]').val(language);
 
 
@@ -1126,7 +1126,7 @@
     });
 
     function initAutocomplete() {
-        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}"
+        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}"
 
         var myLatLng = {
             lat: {{ $default_location ? $default_location['lat'] : '29.7604' }},

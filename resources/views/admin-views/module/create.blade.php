@@ -280,7 +280,6 @@
     });
 
     $(document).ready(function () {
-        $('.ckeditor').ckeditor();
     });
 
         $('#reset_btn').click(function(){

@@ -9,7 +9,7 @@
         <div class="col-md-3 text-center mb-3 mb-md-0">
             <div class="ug-avatar-host-container" style="position: relative; width: 140px; height: 140px; margin: 0 auto; border-radius: 16px; border: 2px solid rgba(140,158,255,0.5); overflow: hidden; background: rgba(255,255,255,0.05);">
                 <img id="skylar-avatar-img"
-                     src="{{ asset('assets/image/personas/monique_face_neutral.png') }}"
+                     src="{{ asset('public/assets/image/personas/monique_face_neutral.png') }}"
                      alt="{{ $persona['display_name'] ?? 'Monique' }}"
                      style="width: 100%; height: 100%; object-fit: cover; transition: opacity 180ms ease;">
                 <span class="badge badge-success ug-viseme-badge" style="position: absolute; bottom: 6px; right: 6px; font-size: 10px; border: 2px solid #0F1E33;">
@@ -69,7 +69,7 @@
     </div>
 </div>
 
-<script src="{{ asset('assets/admin/js/ug-persona-animator.js') }}"></script>
+<script src="{{ asset('public/assets/admin/js/ug-persona-animator.js') }}"></script>
 <script>
 (function () {
     const sessionId = 'skylar-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -77,7 +77,7 @@
     const input = document.getElementById('skylar-chat-input');
     const statusEl = document.getElementById('skylar-chat-status');
     const avatarImg = document.getElementById('skylar-avatar-img');
-    const assetBase = '{{ asset("assets/image/personas/monique_face_") }}';
+    const assetBase = '{{ asset("public/assets/image/personas/monique_face_") }}';
 
     // Alive, not a slideshow: breathes while idle, expression follows the conversation, and her mouth
     // and posture move while she speaks (see ug-persona-animator.js).

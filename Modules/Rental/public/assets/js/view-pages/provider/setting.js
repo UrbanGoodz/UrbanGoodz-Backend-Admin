@@ -12,7 +12,7 @@ $(document).on('click', '.restaurant-open-status', function (event) {
         type: 'warning',
         showCancelButton: true,
         cancelButtonColor: 'default',
-        confirmButtonColor: '#00868F',
+        confirmButtonColor: '#9A5B00',
         cancelButtonText: no,
         confirmButtonText: yes,
         reverseButtons: true
@@ -54,7 +54,7 @@ $(document).on('click', '.delete-schedule', function () {
         type: 'warning',
         showCancelButton: true,
         cancelButtonColor: 'default',
-        confirmButtonColor: '#00868F',
+        confirmButtonColor: '#9A5B00',
         cancelButtonText: no,
         confirmButtonText: yes,
         reverseButtons: true

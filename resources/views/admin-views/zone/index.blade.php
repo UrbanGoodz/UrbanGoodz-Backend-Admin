@@ -321,7 +321,7 @@
 
 @push('script_2')
 <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key={{\App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value}}&callback=initialize&libraries=drawing,places,marker&v=3.61"></script>
+    src="https://maps.googleapis.com/maps/api/js?key={{\App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value}}&callback=initialize&libraries=drawing,places,marker&v=3.61"></script>
 <script>
     "use strict";
     $(".popover-wrapper").click(function () {
@@ -433,9 +433,9 @@
 
     function initialize() {
         @php($default_location = \App\Models\BusinessSetting::where('key', 'default_location')->first())
-        @php($default_location = $default_location->value ? json_decode($default_location->value, true) : 0)
+        @php($default_location = $default_location?->value ? json_decode($default_location->value, true) : 0)
         let myLatlng = { lat: {{$default_location ? $default_location['lat'] : '29.7604'}}, lng: {{$default_location ? $default_location['lng'] : '-95.3698'}} };
-        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()->value }}"
+        const mapId = "{{ \App\Models\BusinessSetting::where('key', 'map_api_key')->first()?->value }}"
 
         let myOptions = {
             zoom: 13,

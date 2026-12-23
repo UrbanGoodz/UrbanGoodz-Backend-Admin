@@ -688,7 +688,7 @@
 @push('script_2')
 
     @php($default_location = \App\Models\BusinessSetting::where('key', 'default_location')->first())
-    @php($default_location = $default_location->value ? json_decode($default_location->value, true) : 0)
+    @php($default_location = $default_location?->value ? json_decode($default_location->value, true) : 0)
 
     <script>
          const getAllModules ="{{ route('restaurant.get-all-modules') }}";

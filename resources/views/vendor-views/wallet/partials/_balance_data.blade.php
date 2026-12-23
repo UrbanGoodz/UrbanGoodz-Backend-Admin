@@ -2,8 +2,8 @@
 <div class="row g-3">
     <?php
 
-    $disbursement_type = \App\Models\BusinessSetting::where('key' , 'disbursement_type')->first()->value ?? 'manual';
-    $min_amount_to_pay_store = \App\Models\BusinessSetting::where('key' , 'min_amount_to_pay_store')->first()->value ?? 0;
+    $disbursement_type = \App\Models\BusinessSetting::where('key' , 'disbursement_type')->first()?->value ?? 'manual';
+    $min_amount_to_pay_store = \App\Models\BusinessSetting::where('key' , 'min_amount_to_pay_store')->first()?->value ?? 0;
 
     $wallet_earning =  round($wallet->total_earning - ($wallet->total_withdrawn + $wallet->pending_withdraw) , 8);
 
@@ -19,7 +19,7 @@
     }
 
     $digital_payment = App\CentralLogics\Helpers::get_business_settings('digital_payment');
-    $digital_payment  = $digital_payment['status'];
+    $digital_payment  = $digital_payment['status'] ?? 0;
 
     ?>
 

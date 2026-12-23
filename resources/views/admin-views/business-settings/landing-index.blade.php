@@ -323,7 +323,7 @@
 @endsection
 @push('script_2')
             <script src="{{asset('public/assets/admin/js/view-pages/business-settings-landing-page.js')}}"></script>
-            <script href="{{ asset('public/assets/admin/vendor/swiper/swiper-bundle.min.js') }}"></script>
+            <script src="{{ asset('public/assets/admin/vendor/swiper/swiper-bundle.min.js') }}"></script>
 
 
     <script>
@@ -342,7 +342,7 @@
                     type: 'warning',
                     showCancelButton: true,
                     cancelButtonColor: 'default',
-                    confirmButtonColor: '#00868F',
+                    confirmButtonColor: '#9A5B00',
                     cancelButtonText: '{{ translate('messages.no') }}',
                     confirmButtonText: '{{ translate('messages.yes') }}',
                     reverseButtons: true

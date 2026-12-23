@@ -257,8 +257,8 @@
                 <div class="text-uppercase text-center">{{ translate('THANK YOU') }}</div>
                 <img src="{{ asset('/public/assets/admin/img/invoice-star.png') }}" alt="" class="w-100">
                 <div class="copyright">
-                    &copy; {{ \App\Models\BusinessSetting::where(['key' => 'business_name'])->first()->value }}. <span
-                        class="d-none d-sm-inline-block">{{ \App\Models\BusinessSetting::where(['key' => 'footer_text'])->first()->value }}</span>
+                    &copy; {{ \App\Models\BusinessSetting::where(['key' => 'business_name'])->first()?->value }}. <span
+                        class="d-none d-sm-inline-block">{{ \App\Models\BusinessSetting::where(['key' => 'footer_text'])->first()?->value }}</span>
                 </div>
             </div>
         </div>

@@ -59,7 +59,7 @@ active
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="page-header-title d-flex align-items-center gap-2">
-            <img src="{{asset('public/assets/admin/img/advertisement.png')}}" alt="">
+            <img src="{{asset('public/assets/admin/img/advertisement-list.png')}}" alt="">
             {{ request()?->type == 'pending' ? translate('messages.Ads_pending_list') : translate('messages.Ads_list') }}
             <span class="badge badge-soft-dark ml-2">{{ $adds->total() }}</span>
         </h1>
