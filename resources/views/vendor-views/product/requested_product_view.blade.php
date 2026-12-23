@@ -332,23 +332,7 @@
 @push('script_2')
 <script>
     "use strict";
-        function request_alert(url, message) {
-            Swal.fire({
-                title: '{{translate('messages.are_you_sure')}}',
-                text: message,
-                type: 'warning',
-                showCancelButton: true,
-                cancelButtonColor: 'default',
-                confirmButtonColor: '#FC6A57',
-                cancelButtonText: '{{translate('messages.no')}}',
-                confirmButtonText: '{{translate('messages.yes')}}',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.value) {
-                    location.href = url;
-                }
-            })
-        }
+
 
     function cancelled_status(route, message, processing = false) {
             Swal.fire({

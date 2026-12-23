@@ -970,40 +970,4 @@
     </div>
 @endsection
 
-@push('script_2')
-    <script>
-        "use strict";
-        $('.request-alert').on('click', function() {
-            let url = $(this).data('url');
-            let message = $(this).data('message');
-            postRequestAlert(url, message);
-        })
 
-        function postRequestAlert(url, message) {
-            Swal.fire({
-                title: '{{ translate('messages.are_you_sure') }}',
-                text: message,
-                type: 'warning',
-                showCancelButton: true,
-                cancelButtonColor: 'default',
-                confirmButtonColor: '#FC6A57',
-                cancelButtonText: '{{ translate('messages.no') }}',
-                confirmButtonText: '{{ translate('messages.yes') }}',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.value) {
-                    // These routes are POST-only (CSRF protected), so submit a form
-                    // instead of navigating with a GET.
-                    $('<form>', { method: 'POST', action: url })
-                        .append($('<input>', {
-                            type: 'hidden',
-                            name: '_token',
-                            value: $('meta[name="csrf-token"]').attr('content')
-                        }))
-                        .appendTo('body')
-                        .get(0).submit();
-                }
-            })
-        }
-    </script>
-@endpush
