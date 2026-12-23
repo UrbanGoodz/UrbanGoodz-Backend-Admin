@@ -91,7 +91,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="ug-kpi h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}">
+                        <a class="ug-kpi h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}#directory-records">
                             <div class="ug-kpi-label"><span class="ug-kpi-icon"><i class="tio-shop"></i></span> {{ translate('Active Stores') }}</div>
                             <div class="ug-kpi-value ug-count" data-target="{{ $vendorDirectorySummary['active_stores'] ?? 0 }}">{{ $vendorDirectorySummary['active_stores'] ?? 0 }}</div>
                             <div class="ug-kpi-sub">{{ $vendorDirectorySummary['active_vendors'] ?? 0 }} {{ translate('active vendors') }}</div>
@@ -315,7 +315,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'accounts']) }}">
+                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'accounts']) }}#directory-records">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="card-subtitle m-0">{{ translate('Vendor Accounts') }}</h6>
                                 <span class="card-title text-info">{{ $vendorDirectorySummary['vendor_accounts'] ?? 0 }}</span>
@@ -323,7 +323,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}">
+                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}#directory-records">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="card-subtitle m-0">{{ translate('Active Vendors') }}</h6>
                                 <span class="card-title text-success">{{ $vendorDirectorySummary['active_vendors'] ?? 0 }}</span>
@@ -331,7 +331,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}">
+                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'active-stores']) }}#directory-records">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="card-subtitle m-0">{{ translate('Active Stores') }}</h6>
                                 <span class="card-title text-success">{{ $vendorDirectorySummary['active_stores'] ?? 0 }}</span>
@@ -339,7 +339,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'pending-onboarding']) }}">
+                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'pending-onboarding']) }}#directory-records">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="card-subtitle m-0">{{ translate('Pending Vendors') }}</h6>
                                 <span class="card-title text-warning">{{ $vendorDirectorySummary['pending_vendors'] ?? 0 }}</span>
@@ -347,7 +347,7 @@
                         </a>
                     </div>
                     <div class="col-sm-6 col-lg-3">
-                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'missing-store']) }}">
+                        <a class="order--card h-100" href="{{ route('admin.urban-goodz.vendors.index', ['tab' => 'missing-store']) }}#directory-records">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="card-subtitle m-0">{{ translate('Orphaned Vendors') }}</h6>
                                 <span class="card-title text-danger">{{ $vendorDirectorySummary['orphaned_vendors'] ?? 0 }}</span>
