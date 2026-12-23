@@ -15,6 +15,12 @@
             </div>
         </div>
 
+        @if($errors->any())
+            <div class="alert alert-danger">
+                @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+            </div>
+        @endif
+
         <form action="{{ route('admin.urban-goodz.service-providers.store') }}" method="POST">
             @csrf
             <div class="card">
@@ -87,6 +93,15 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="card-body border-top">
+                    <label class="toggle-switch my-0 mb-3">
+                        <input type="checkbox" name="create_login" class="toggle-switch-input" value="1" {{ old('create_login') ? 'checked' : '' }}>
+                        <span class="toggle-switch-label"><span class="toggle-switch-indicator"></span></span>
+                        <span class="ml-2">{{ translate('Create a Vendor app login for this provider') }}</span>
+                    </label>
+                    <p class="text-muted">{{ translate('For providers with no store. They can sign in straight away. Customers only see them once they are verified.') }}</p>
+                    @include('admin-views.urban-goodz.service-providers._login-fields')
                 </div>
                 <div class="card-footer">
                     <button type="submit" class="btn btn--primary">{{ translate('Save') }}</button>

@@ -15,6 +15,12 @@
             </div>
         </div>
 
+        @if($errors->any())
+            <div class="alert alert-danger">
+                @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+            </div>
+        @endif
+
         <form action="{{ route('admin.urban-goodz.service-providers.update', $provider->id) }}" method="POST">
             @csrf @method('PUT')
             <div class="card">

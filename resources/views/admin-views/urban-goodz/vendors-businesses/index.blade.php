@@ -32,6 +32,9 @@
                 <a href="{{ route('admin.store.list') }}" class="btn btn-outline-primary">
                     {{ translate('Marketplace Stores') }}
                 </a>
+                <a href="{{ route('admin.urban-goodz.service-providers.index') }}" class="btn btn-outline-primary">
+                    {{ translate('Service Providers') }}
+                </a>
                 <a href="{{ route('admin.urban-goodz.index') }}" class="btn btn--primary">
                     {{ translate('Command Center') }}
                 </a>

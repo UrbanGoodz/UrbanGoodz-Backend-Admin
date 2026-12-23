@@ -694,6 +694,8 @@ Route::group(['namespace' => 'Admin', 'as' => 'admin.'], function () {
                 Route::put('{id}', 'UrbanGoodz\UrbanGoodzServiceProviderController@update')->name('update');
                 Route::delete('{id}', 'UrbanGoodz\UrbanGoodzServiceProviderController@destroy')->name('destroy');
                 Route::get('{id}/status/{status}', 'UrbanGoodz\UrbanGoodzServiceProviderController@status')->name('status');
+                Route::post('{id}/approval', 'UrbanGoodz\UrbanGoodzServiceProviderController@approval')->name('approval');
+                Route::post('{id}/login', 'UrbanGoodz\UrbanGoodzServiceProviderController@login')->name('login');
             });
 
             Route::group(['prefix' => 'service-requests', 'as' => 'service-requests.'], function () {
