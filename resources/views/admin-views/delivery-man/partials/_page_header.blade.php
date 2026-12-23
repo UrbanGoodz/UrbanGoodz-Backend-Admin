@@ -44,3 +44,58 @@
                     </div>
                 @endif
             </div>
+@push('script_2')
+    <script>
+        "use strict";
+
+        // The Approve / Reject buttons rendered above live on every tab of the
+        // delivery man preview page (info, order list, transaction, disbursement,
+        // loyalty point, referral earn, conversations). The handler therefore has
+        // to live with the buttons, in this partial — when it lived in
+        // info.blade.php only the Info tab worked and the same buttons on the
+        // other six tabs were dead: no dialog, no request, nothing at all.
+        //
+        // The binding is delegated so it also covers buttons that arrive with
+        // AJAX-rendered content (the conversations tab).
+        //
+        // Do not name this function `request_alert`: layouts/admin/app.blade.php
+        // declares a global `request_alert()` that navigates with
+        // `location.href` (a GET). These routes are POST-only, so a GET falls
+        // through to the fallback route and silently lands on the dashboard with
+        // HTTP 200 — it looks like it worked and writes nothing. Two plain
+        // function declarations in global scope collide and the last one to
+        // execute wins, so a same-named local override is not reliable.
+        $(document).on('click', '.request-alert', function () {
+            let url = $(this).data('url');
+            let message = $(this).data('message');
+            postRequestAlert(url, message);
+        });
+
+        function postRequestAlert(url, message) {
+            Swal.fire({
+                title: '{{ translate('messages.are_you_sure') }}',
+                text: message,
+                type: 'warning',
+                showCancelButton: true,
+                cancelButtonColor: 'default',
+                confirmButtonColor: '#FC6A57',
+                cancelButtonText: '{{ translate('messages.no') }}',
+                confirmButtonText: '{{ translate('messages.yes') }}',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.value) {
+                    // These routes are POST-only (CSRF protected), so submit a form
+                    // instead of navigating with a GET.
+                    $('<form>', { method: 'POST', action: url })
+                        .append($('<input>', {
+                            type: 'hidden',
+                            name: '_token',
+                            value: $('meta[name="csrf-token"]').attr('content')
+                        }))
+                        .appendTo('body')
+                        .get(0).submit();
+                }
+            })
+        }
+    </script>
+@endpush
