@@ -47,9 +47,9 @@
 
         <div class="row g-3 mb-4">
             @foreach($cards as $card)
-                <div class="col-sm-6 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <a class="order--card h-100"
-                       href="{{ route('admin.urban-goodz.vendors.index', array_filter(['tab' => $card['tab'], 'status' => $card['status'] ?? null])) }}">
+                       href="{{ route('admin.urban-goodz.vendors.index', array_filter(['tab' => $card['tab'], 'status' => $card['status'] ?? null])) }}#directory-records">
                         <div class="d-flex justify-content-between align-items-center">
                             <h6 class="card-subtitle m-0">{{ translate($card['label']) }}</h6>
                             <span class="card-title {{ $card['class'] }}">{{ $card['value'] }}</span>
@@ -59,13 +59,15 @@
             @endforeach
         </div>
 
-        <div class="card">
+        {{-- The list sits below 12 summary cards, so every link that changes it jumps
+             here; otherwise on a phone a tap looks like it did nothing. --}}
+        <div class="card" id="directory-records" style="scroll-margin-top: 80px;">
             <div class="card-header border-bottom">
                 <ul class="nav nav-tabs card-header-tabs flex-nowrap overflow-auto">
                     @foreach($tabs as $key => $label)
                         <li class="nav-item">
                             <a class="nav-link {{ $tab === $key ? 'active' : '' }}"
-                               href="{{ route('admin.urban-goodz.vendors.index', ['tab' => $key]) }}">
+                               href="{{ route('admin.urban-goodz.vendors.index', ['tab' => $key]) }}#directory-records">
                                 {{ translate($label) }}
                             </a>
                         </li>
@@ -74,7 +76,7 @@
             </div>
 
             <div class="card-body border-bottom">
-                <form method="GET" action="{{ route('admin.urban-goodz.vendors.index') }}">
+                <form method="GET" action="{{ route('admin.urban-goodz.vendors.index') }}#directory-records">
                     <input type="hidden" name="tab" value="{{ $tab }}">
                     <div class="row g-2">
                         <div class="col-md-4">
@@ -169,7 +171,7 @@
                                 <td>{{ $record->city ?: ($record->zone_name ?: '—') }}</td>
                                 <td>{{ $record->module_name ?: '—' }}</td>
                                 <td>
-                                    <span class="badge badge-soft-{{ in_array($record->approval_status, ['approved', 'active']) ? 'success' : 'warning' }}">
+                                    <span class="badge badge-soft-{{ in_array($record->approval_status, ['approved', 'active']) ? 'success' : ($record->approval_status === 'denied' ? 'danger' : 'warning') }}">
                                         {{ $record->approval_status ?: '—' }}
                                     </span>
                                 </td>
@@ -211,7 +213,7 @@
 
             @if($records->hasPages())
                 <div class="card-footer">
-                    {{ $records->links() }}
+                    {{ $records->fragment('directory-records')->links() }}
                 </div>
             @endif
         </div>
