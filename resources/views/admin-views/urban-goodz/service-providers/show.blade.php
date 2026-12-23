@@ -19,6 +19,12 @@
             </div>
         </div>
 
+        @if($errors->any())
+            <div class="alert alert-danger">
+                @foreach($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+            </div>
+        @endif
+
         <div class="row g-3 mb-4">
             <div class="col-md-3 col-6">
                 <div class="card">
@@ -88,6 +94,67 @@
                         @endif
                     </div>
                 </div>
+            </div>
+        </div>
+
+        @php($approval = $provider->approval_status ?? 'pending')
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">{{ translate('Approval') }}</h5>
+                <span class="badge badge-soft-{{ ['approved' => 'success', 'pending' => 'warning'][$approval] ?? 'danger' }}">{{ translate(ucfirst($approval)) }}</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">{{ translate('Approving also verifies the provider, so customers can find them. Suspending or rejecting hides them and blocks the app for providers with no store.') }}</p>
+                @if($outstanding)
+                    <p><strong>{{ translate('Still to set up') }}:</strong>
+                        @foreach($outstanding as $step)
+                            <span class="badge badge-soft-warning">{{ translate(\Illuminate\Support\Str::headline($step)) }}</span>
+                        @endforeach
+                    </p>
+                @endif
+                @php($actions = array_filter([
+                    'approved' => $approval !== 'approved' || !$provider->is_verified ? 'Approve' : null,
+                    'rejected' => $approval === 'pending' ? 'Reject' : null,
+                    'suspended' => $approval === 'approved' ? 'Suspend' : null,
+                ]))
+                {{-- One form each: the admin theme disables the clicked button on submit, which drops its value. --}}
+                <div class="d-flex flex-wrap" style="gap: .5rem;">
+                    @foreach($actions as $status => $label)
+                        <form action="{{ route('admin.urban-goodz.service-providers.approval', $provider->id) }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="status" value="{{ $status }}">
+                            <button type="submit" class="btn {{ $status === 'approved' ? 'btn--primary' : 'btn-outline-danger' }}">{{ translate($label) }}</button>
+                        </form>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0">{{ translate('Vendor app login') }}</h5></div>
+            <div class="card-body">
+                @if($provider->vendor)
+                    <p><strong>{{ translate('Signs in as') }}:</strong> {{ $provider->vendor->email }}</p>
+                @endif
+                @if($hasStore)
+                    <p class="text-muted mb-0">{{ translate('This provider also owns a store. Change the password from the store page.') }}</p>
+                @else
+                    <form action="{{ route('admin.urban-goodz.service-providers.login', $provider->id) }}" method="POST">
+                        @csrf
+                        @if($provider->vendor)
+                            <div class="form-group" style="max-width: 360px;">
+                                <label class="input-label">{{ translate('New password') }}</label>
+                                <input type="password" name="password" class="form-control" autocomplete="new-password" required>
+                                <small class="text-muted">{{ translate('At least 8 characters with upper and lower case, a number and a symbol') }}</small>
+                            </div>
+                            <button type="submit" class="btn btn--primary">{{ translate('Set password') }}</button>
+                        @else
+                            <p class="text-muted">{{ translate('No login yet. Create one so this provider can use the Vendor app without a store.') }}</p>
+                            @include('admin-views.urban-goodz.service-providers._login-fields')
+                            <button type="submit" class="btn btn--primary">{{ translate('Create login') }}</button>
+                        @endif
+                    </form>
+                @endif
             </div>
         </div>
     </div>

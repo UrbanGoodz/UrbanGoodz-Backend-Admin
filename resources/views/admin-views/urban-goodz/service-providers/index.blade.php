@@ -44,6 +44,7 @@
                             <th>{{ translate('Contact') }}</th>
                             <th>{{ translate('Category') }}</th>
                             <th>{{ translate('Verified') }}</th>
+                            <th>{{ translate('Approval') }}</th>
                             <th>{{ translate('Active') }}</th>
                             <th>{{ translate('Actions') }}</th>
                         </tr>
@@ -63,12 +64,15 @@
                                 </td>
                                 <td>{{ $provider->service_category ?? '-' }}</td>
                                 <td>
-                                    <label class="toggle-switch my-0">
-                                        <input type="checkbox" class="toggle-switch-input"
-                                               onchange="location.href='{{ route('admin.urban-goodz.service-providers.status', [$provider->id, $provider->is_verified ? 0 : 1]) }}'"
-                                               {{ $provider->is_verified ? 'checked' : '' }}>
-                                        <span class="toggle-switch-label"><span class="toggle-switch-indicator"></span></span>
-                                    </label>
+                                    <span class="badge badge-soft-{{ $provider->is_verified ? 'success' : 'secondary' }}">
+                                        {{ $provider->is_verified ? translate('Verified') : translate('Unverified') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    @php($approval = $provider->approval_status ?? 'pending')
+                                    <span class="badge badge-soft-{{ ['approved' => 'success', 'pending' => 'warning'][$approval] ?? 'danger' }}">
+                                        {{ translate(ucfirst($approval)) }}
+                                    </span>
                                 </td>
                                 <td>
                                     <label class="toggle-switch my-0">

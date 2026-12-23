@@ -6,6 +6,7 @@ use App\Models\UrbanGoodzServiceProvider;
 use App\Models\UrbanGoodzServiceProviderEarning;
 use App\Models\UrbanGoodzServiceRequest;
 use App\Services\ServiceBookings\ServiceBookingRefundService;
+use App\Services\ServiceBookings\ServiceProviderAccountService;
 use Illuminate\Http\Request;
 class ServiceBookingController extends Controller
 {
@@ -35,7 +36,7 @@ class ServiceBookingController extends Controller
      * stopped by it. The same list is attached to the vendor notification.
      * Nothing here relaxes age-restricted compliance, which is enforced elsewhere.
      */
-    public function providerStatus(Request $request, UrbanGoodzServiceProvider $provider)
+    public function providerStatus(Request $request, UrbanGoodzServiceProvider $provider, ServiceProviderAccountService $accounts)
     {
         $data = $request->validate([
             'status' => 'required|in:approved,pending,suspended,rejected',
@@ -44,44 +45,12 @@ class ServiceBookingController extends Controller
 
         $approved = $data['status'] === 'approved';
 
-        $missing = [];
-        if (! $provider->submitted_at) {
-            $missing[] = 'onboarding_not_submitted';
-        }
-        if (! $provider->services()->where('is_active', true)->exists()) {
-            $missing[] = 'no_active_services';
-        }
-        if (! $provider->availability()->where('is_active', true)->exists()) {
-            $missing[] = 'no_active_availability';
-        }
-        if (in_array('mobile', $provider->location_modes ?? [], true)
-            && ! $provider->areas()->where('is_active', true)->exists()) {
-            $missing[] = 'no_active_service_area';
-        }
+        $missing = $accounts->setApprovalStatus($provider, $data['status'], $data['notes'] ?? null);
 
         // Approved and complete is what makes a provider actually bookable; an
         // approved but half-configured provider stays visible without being
         // offered a slot it cannot honour.
         $bookable = $approved && $missing === [];
-
-        $provider->update([
-            'approval_status' => $data['status'],
-            'is_verified' => $approved,
-            'is_active' => ! in_array($data['status'], ['suspended', 'rejected'], true),
-            'approved_at' => $approved ? now() : null,
-        ]);
-
-        app(\App\Services\UrbanGoodzNotificationService::class)->notifyVendor(
-            (int) $provider->vendor_id,
-            'Service provider status updated',
-            'Your service-provider status is ' . $data['status'] . '.',
-            [
-                'type' => 'service_provider_status',
-                'status' => $data['status'],
-                'notes' => $data['notes'] ?? null,
-                'outstanding_setup' => $missing,
-            ]
-        );
 
         return response()->json([
             'message' => 'Provider status updated.',
