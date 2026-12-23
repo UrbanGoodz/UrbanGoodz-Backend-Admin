@@ -68,7 +68,7 @@ class UpdateController extends Controller
             "app_url_ios_status" => "0",
             "app_url_ios" => "https://www.apple.com/app-store",
             "web_app_url_status" => "0",
-            "web_app_url" => "https://urban-goodz-web.6amtech.com/"
+            "web_app_url" => url('/')
         ]));
 
         //version 1.5.0

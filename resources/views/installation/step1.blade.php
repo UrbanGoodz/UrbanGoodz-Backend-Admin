@@ -20,19 +20,6 @@
     <!-- Card -->
     <div class="card mt-4">
         <div class="p-4 mb-md-3 mx-xl-4 px-md-5">
-            <div class="d-flex justify-content-end mb-2">
-                <a href="https://docs.6amtech.com/docs-six-am-mart/intro" class="d-flex align-items-center gap-1"
-                   target="_blank">
-                    Read Documentation
-                    <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip"
-                          data-bs-title="Follow our documentation">
-
-                                <img src="{{asset('public/assets/installation')}}/assets/img/svg-icons/info.svg"
-                                     class="svg" alt="">
-                            </span>
-                </a>
-            </div>
-
             <div class="d-flex align-items-center column-gap-3 flex-wrap mb-4">
                 <h5 class="fw-bold fs text-uppercase">Step 1. </h5>
                 <h5 class="fw-normal">Check & Verify File Permissions</h5>

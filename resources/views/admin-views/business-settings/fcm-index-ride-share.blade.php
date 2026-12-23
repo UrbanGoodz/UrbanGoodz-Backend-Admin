@@ -155,7 +155,7 @@
                                         <p>
                                             {{translate('Please check the documentation below for detailed instructions on setting up your mobile app to receive Firebase Cloud Messaging (FCM) notifications.')}}
                                         </p>
-                                        <a href="https://docs.6amtech.com/docs-six-am-mart/mobile-apps/mandatory-setup" target="_blank">{{translate('Click Here')}}</a>
+                                        <a href="https://firebase.google.com/docs/cloud-messaging" target="_blank">{{translate('Click Here')}}</a>
                                     </div>
                                 </div>
                             </div>

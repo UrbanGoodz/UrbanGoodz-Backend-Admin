@@ -40,7 +40,7 @@ class ProviderSubscriptionCancel extends Mailable
         $data=RentalEmailTemplate::where('type','provider')->where('email_type', 'subscription-cancel')->first();
 
         $template=$data?$data->email_template:5;
-        $url = BusinessSetting::where('key', 'email_address')->first()?->value ?? '6am Mart' ;
+        $url = BusinessSetting::where('key', 'email_address')->first()?->value ?? 'Urban Goodz' ;
 
         $store_name = $this->name;
         $title = Helpers::text_variable_data_format( value:$data['title']??'',store_name:$store_name??'');
