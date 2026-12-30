@@ -651,10 +651,13 @@ trait ReportGeneratorTrait
             } elseif ($transaction->user) {
                 $source = $transaction->user->f_name . ' ' . $transaction->user->l_name;
                 $source_type = 'Customer';
-            } elseif ($transaction->order->customer) {
+            } elseif ($transaction->order?->customer) {
                 $source = $transaction->order->customer->f_name . ' ' . $transaction->order->customer->l_name;
                 $source_type = 'Customer';
 
+            } elseif ($transaction->user_id) {
+                $source = 'Deleted customer';
+                $source_type = 'Customer';
             } elseif ($transaction->type === 'tax') {
                 $source = 'Government';
                 $source_type = 'Tax Office';

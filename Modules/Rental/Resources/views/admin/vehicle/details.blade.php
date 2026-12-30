@@ -511,11 +511,11 @@
                                 <div class="table-rest-info d-block">
                                     <div class="info">
                                         <div title="Car Rental Service" class="text--info">
-                                            {{ $review->customer->fullName }}
+                                            {{ $review->customer?->fullName ?? translate('messages.user_not_found') }}
                                         </div>
                                         <div>
                                                 <span class="font-light">
-                                                    {{ $review->customer->phone }}
+                                                    {{ $review->customer?->phone }}
                                                 </span>
                                         </div>
                                     </div>

@@ -96,12 +96,13 @@ schedule:list said:
         $this->assertScheduled('monique:think', '7    4 * * *');
         $this->assertScheduled('monique:weekly-brief', '11   9 * * 1');
         $this->assertScheduled('payments:reconcile-stripe-checkout', '*/10 * * * *');
+        $this->assertScheduled('accounts:finish-erasures', '41   * * * *');
     }
 
     public function test_every_scheduled_command_exists(): void
     {
         $registered = array_keys(\Illuminate\Support\Facades\Artisan::all());
-        foreach (['stranded:dispatch-tick', 'order-anywhere:dispatch-pending', 'order-anywhere:recover-card-issuance', 'routes:generate-recurring', 'ai-concierge:prune-guests', 'delivery-history:prune', 'run-scheduled-sourcing'] as $command) {
+        foreach (['stranded:dispatch-tick', 'order-anywhere:dispatch-pending', 'order-anywhere:recover-card-issuance', 'routes:generate-recurring', 'ai-concierge:prune-guests', 'delivery-history:prune', 'run-scheduled-sourcing', 'accounts:finish-erasures'] as $command) {
             $this->assertContains($command, $registered, "{$command} is scheduled but is not a registered command");
         }
     }

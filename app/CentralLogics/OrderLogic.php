@@ -378,7 +378,7 @@ class OrderLogic
                 }
                 if ($order->is_guest  == 0) {
                     $ref_status = BusinessSetting::where('key', 'ref_earning_status')->first()?->value;
-                    if (isset($order->customer->ref_by) && $order->customer->order_count == 0  && $ref_status == 1) {
+                    if (isset($order->customer->ref_by) && $order->customer->order_count == 0  && $ref_status == 1 && User::where('id', $order->customer->ref_by)->exists()) {
                         $ref_code_exchange_amt = BusinessSetting::where('key', 'ref_earning_exchange_rate')->first()->value;
                         $referar_user = User::where('id', $order->customer->ref_by)->first();
                         $refer_wallet_transaction = CustomerLogic::create_wallet_transaction($referar_user->id, $ref_code_exchange_amt, 'referrer', $order->customer->phone);

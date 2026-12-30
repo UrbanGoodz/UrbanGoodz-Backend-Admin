@@ -115,6 +115,8 @@ Route::group(['namespace' => 'Admin', 'as' => 'admin.'], function () {
                 Route::get('live', 'UrbanGoodz\UrbanGoodzStrandedLiveController@index')->name('live');
                 Route::get('live-feed', 'UrbanGoodz\UrbanGoodzStrandedLiveController@feed')->name('live-feed');
                 Route::get('coverage', 'UrbanGoodz\UrbanGoodzStrandedCoverageController@index')->name('coverage');
+                Route::get('safety-reports', 'UrbanGoodz\UrbanGoodzStrandedSafetyReportController@index')->name('safety-reports');
+                Route::post('safety-reports/{report}/close', 'UrbanGoodz\UrbanGoodzStrandedSafetyReportController@close')->name('safety-reports.close');
             });
 
             // Same-day payout pricing. Weekly payouts are free and carry no
