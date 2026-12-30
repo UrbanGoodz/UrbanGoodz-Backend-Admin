@@ -163,7 +163,7 @@ class SupportAIController extends Controller
 
         $query = UrbanGoodzPaymentTransaction::whereHas(
             'order',
-            fn ($orderQuery) => $orderQuery->where('user_id', $customerId)
+            fn ($orderQuery) => $orderQuery->ofCustomer($customerId)
         );
 
         if ($data['order_number'] ?? false) {

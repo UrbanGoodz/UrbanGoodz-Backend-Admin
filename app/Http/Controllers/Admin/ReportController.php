@@ -2223,7 +2223,7 @@ class ReportController extends Controller
                         return $query->where('store_id', $store->id);
                     });
                     $query->when($customer, function ($query) use ($customer) {
-                        return $query->where('user_id', $customer->id);
+                        return $query->ofCustomer($customer->id);
                     });
                 });
             })
@@ -2286,7 +2286,7 @@ class ReportController extends Controller
                     return $query->where('store_id', $store->id);
                 });
                 $query->when($customer, function ($query) use ($customer) {
-                    return $query->where('user_id', $customer->id);
+                    return $query->ofCustomer($customer->id);
                 });
             })
                    ->when(isset($type) &&  $type != 'all', function ($query) use ($type) {
@@ -2363,7 +2363,7 @@ class ReportController extends Controller
                 return $query->where('store_id', $store->id);
             })
             ->when(isset($customer), function ($query) use ($customer) {
-                return $query->where('user_id', $customer->id);
+                return $query->ofCustomer($customer->id);
             })
             ->when(isset($from) && isset($to) && $from != null && $to != null && $filter == 'custom', function ($query) use ($from, $to) {
                 return $query->whereBetween('schedule_at', [$from . " 00:00:00", $to . " 23:59:59"]);
@@ -2407,7 +2407,7 @@ class ReportController extends Controller
                 return $query->where('store_id', $store->id);
             })
             ->when(isset($customer), function ($query) use ($customer) {
-                return $query->where('user_id', $customer->id);
+                return $query->ofCustomer($customer->id);
             })
             ->when(isset($from) && isset($to) && $from != null && $to != null && $filter == 'custom', function ($query) use ($from, $to) {
                 return $query->whereBetween('schedule_at', [$from . " 00:00:00", $to . " 23:59:59"]);
@@ -2481,7 +2481,7 @@ class ReportController extends Controller
                 return $query->where('store_id', $store->id);
             })
             ->when(isset($customer), function ($query) use ($customer) {
-                return $query->where('user_id', $customer->id);
+                return $query->ofCustomer($customer->id);
             })
             ->when(isset($from) && isset($to) && $from != null && $to != null && $filter == 'custom', function ($query) use ($from, $to) {
                 return $query->whereBetween('schedule_at', [$from . " 00:00:00", $to . " 23:59:59"]);
@@ -2562,7 +2562,7 @@ class ReportController extends Controller
                         return $query->where('store_id', $store->id);
                     });
                     $query->when($customer, function ($query) use ($customer) {
-                        return $query->where('user_id', $customer->id);
+                        return $query->ofCustomer($customer->id);
                     });
                 });
             })

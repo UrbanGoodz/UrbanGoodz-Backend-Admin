@@ -28,7 +28,9 @@ class SupportAIRoleIsolationTest extends TestCase
     {
         $source = file_get_contents(app_path('Http/Controllers/Api/V1/UrbanGoodz/SupportAIController.php'));
 
-        $this->assertStringContainsString("Order::where('user_id', \$customerId)", $source);
+        $this->assertGreaterThanOrEqual(6, substr_count($source, 'ofCustomer($customerId)'));
+        // user_id alone also matches a guest's order with the same number.
+        $this->assertStringNotContainsString("where('user_id', \$customerId)", $source);
         $this->assertGreaterThanOrEqual(3, substr_count($source, "where('customer_id', \$customerId)"));
         $this->assertStringNotContainsString("'customer_id' => ['nullable', 'integer']", $source);
         $this->assertStringContainsString('authenticatedCustomerId', $source);
