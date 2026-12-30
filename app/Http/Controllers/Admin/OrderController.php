@@ -623,11 +623,15 @@ class OrderController extends Controller
             $refund_method = $request->refund_method  ?? 'manual';
             $wallet_status = BusinessSetting::where('key', 'wallet_status')->first()?->value;
             $refund_to_wallet = BusinessSetting::where('key', 'wallet_add_refund')->first()?->value;
-            if ($order->payment_status == "paid" && $wallet_status == 1 && $refund_to_wallet == 1) {
+            // A guest's number can belong to an unrelated customer, whose wallet must not get the money.
+            if ($order->payment_status == "paid" && $wallet_status == 1 && $refund_to_wallet == 1 && ! $order->is_guest) {
                 $refund_amount = round($order->order_amount - $order->delivery_charge - $order->dm_tips, config('round_up_to_digit'));
-                CustomerLogic::create_wallet_transaction($order->user_id, $refund_amount, 'order_refund', $order->id);
-                Toastr::info(translate('Refunded amount added to customer wallet'));
-                $refund_method = 'wallet';
+                if (CustomerLogic::create_wallet_transaction($order->user_id, $refund_amount, 'order_refund', $order->id)) {
+                    Toastr::info(translate('Refunded amount added to customer wallet'));
+                    $refund_method = 'wallet';
+                } else {
+                    Toastr::warning(translate('The money was not added to a wallet, for example because the customer deleted their account. Please refund the original payment yourself.'));
+                }
             } else {
                 Toastr::warning(translate('Customer Wallet Refund is not active.Plase Manage the Refund Amount Manually'));
                 $refund_method = $request->refund_method  ?? 'manual';

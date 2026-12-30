@@ -12,11 +12,23 @@ use Illuminate\Support\Str;
 
 class CustomerLogic
 {
+    /** Stands in for a deleted customer's phone in wallet history, so the number stays usable once but unreadable. */
+    public static function deletedPhoneMark(string $phone): string
+    {
+        return 'deleted-' . substr(hash_hmac('sha256', $phone, (string) config('app.key')), 0, 40);
+    }
+
+    /** One phone number earns a referral bonus once, also after its owner deleted their account and came back. */
+    public static function referralPhoneUsed(?string $phone): bool
+    {
+        return filled($phone) && WalletTransaction::whereIn('reference', [$phone, self::deletedPhoneMark($phone)])->exists();
+    }
 
     public static function create_wallet_transaction($user_id, float $amount, $transaction_type, $reference)
     {
         if (BusinessSetting::where('key', 'wallet_status')->first()?->value != 1) return false;
         $user = User::find($user_id);
+        if (! $user) return false; // the customer deleted their account
         $current_balance = $user->wallet_balance;
 
         $wallet_transaction = new WalletTransaction();
@@ -91,6 +103,7 @@ class CustomerLogic
         $credit = 0;
         $debit = 0;
         $user = User::find($user_id);
+        if (! $user) return false; // the customer deleted their account
 
         $loyalty_point_transaction = new LoyaltyPointTransaction();
         $loyalty_point_transaction->user_id = $user->id;

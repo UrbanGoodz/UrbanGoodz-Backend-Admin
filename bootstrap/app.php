@@ -225,6 +225,12 @@ return Application::configure(basePath: dirname(__DIR__))
             ->withoutOverlapping()
             ->runInBackground();
 
+        // Finishes deleted accounts: retries files, and removes roadside ID once its safety report is closed.
+        $schedule->command('accounts:finish-erasures')
+            ->hourlyAt(41)
+            ->withoutOverlapping()
+            ->runInBackground();
+
         // Driver breadcrumbs are unbounded by nature: prune nightly, keeping each driver's latest point.
         $schedule->command('delivery-history:prune')
             ->dailyAt('03:20')

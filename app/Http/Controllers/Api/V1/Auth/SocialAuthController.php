@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 use App\CentralLogics\SMS_module;
 use App\Models\BusinessSetting;
 use Illuminate\Support\Carbon;
-use App\Models\WalletTransaction;
+use App\CentralLogics\CustomerLogic;
 use Illuminate\Support\Facades\DB;
 use Firebase\JWT\JWT;
 use Illuminate\Support\Facades\Http;
@@ -69,7 +69,7 @@ class SocialAuthController extends Controller
             $user = User::where('email', $data['email'])->where('phone', $request->phone)->where('temp_token', $unique_id)->first();
             if (!isset($user)) {
                 //Check Exists Ref Code
-                $check_duplicate_ref = WalletTransaction::where('reference', $request->phone)->first();
+                $check_duplicate_ref = CustomerLogic::referralPhoneUsed($request->phone);
 
                 //Check Exists Ref Code Condition
                 if ($check_duplicate_ref) {
@@ -257,7 +257,7 @@ class SocialAuthController extends Controller
             $user = User::where('email', $email)->first();
             if (isset($user) == false) {
                 //Check Exists Ref Code
-                $check_duplicate_ref = WalletTransaction::where('reference', $request->phone)->first();
+                $check_duplicate_ref = CustomerLogic::referralPhoneUsed($request->phone);
 
                 //Check Exists Ref Code Condition
                 if ($check_duplicate_ref) {

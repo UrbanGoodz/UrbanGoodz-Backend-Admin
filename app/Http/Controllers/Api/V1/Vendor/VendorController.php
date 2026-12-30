@@ -507,7 +507,7 @@ class VendorController extends Controller
             });
 
             if($order->is_guest == 0){
-                $order->customer->increment('order_count');
+                $order->customer?->increment('order_count');
             }
             $order?->store?->increment('order_count');
 

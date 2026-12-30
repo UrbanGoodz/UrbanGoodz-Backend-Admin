@@ -105,7 +105,7 @@
 
 
                     @elseif ($exp['type'] == 'add_fund_bonus')
-                    {{ $exp->user->f_name.' '.$exp->user->l_name }}
+                    {{ $exp->user ? $exp->user->f_name.' '.$exp->user->l_name : translate('messages.user_not_found') }}
                     @else
                     <label class="badge badge-danger">{{translate('messages.invalid_customer_data')}}</label>
 

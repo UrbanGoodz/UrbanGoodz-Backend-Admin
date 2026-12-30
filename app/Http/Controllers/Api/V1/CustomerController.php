@@ -529,16 +529,11 @@ class CustomerController extends Controller
 
     public function remove_account(Request $request)
     {
-        $user = $request->user();
-
-        if (Order::where('user_id', $user->id)->where('is_guest',0)->whereIn('order_status', ['pending', 'accepted', 'confirmed', 'processing', 'handover', 'picked_up'])->count()) {
-            return response()->json(['errors' => [['code' => 'on-going', 'message' => translate('messages.Please_complete_your_ongoing_and_accepted_orders')]]], 203);
+        $blockers = app(\App\Services\CustomerAccountErasure::class)->erase($request->user());
+        if ($blockers) {
+            // The released apps treat only 200 as deleted and show the first message for anything else.
+            return response()->json(['errors' => $blockers], 203);
         }
-        $request->user()->token()->revoke();
-        if ($user->userinfo) {
-            $user->userinfo->delete();
-        }
-        $user->delete();
         return response()->json([]);
     }
 
@@ -628,7 +623,6 @@ class CustomerController extends Controller
             $user->save();
         }
 
-
         if ($request->verification_on == 'phone' && $request->otp) {
             if ($request->verification_medium == 'firebase') {
                 $validator = Validator::make($request->all(), [
@@ -663,6 +657,10 @@ class CustomerController extends Controller
 
         }
 
+        // Saved together with the new number: one that was not checked must not inherit the old number's mark.
+        if ($user->phone != $request->phone && !($request->verification_on == 'phone' && $request->otp)) {
+            $user->is_phone_verified = 0;
+        }
         $this->update_user_data($user, $request);
 
         if (Helpers::checkSelfExternalConfiguration()) {

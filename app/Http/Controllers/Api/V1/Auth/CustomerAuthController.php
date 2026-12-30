@@ -15,7 +15,7 @@ use Illuminate\Support\Carbon;
 use App\Mail\EmailVerification;
 use App\Models\BusinessSetting;
 use App\CentralLogics\SMS_module;
-use App\Models\WalletTransaction;
+use App\CentralLogics\CustomerLogic;
 use App\Models\EmailVerifications;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -548,7 +548,7 @@ class CustomerAuthController extends Controller
                 return response()->json(['errors' => Helpers::error_formater('ref_code', translate('messages.referer_code_not_found'))], 405);
             }
 
-            if (WalletTransaction::where('reference', $request->phone)->first()) {
+            if (CustomerLogic::referralPhoneUsed($request->phone)) {
                 return response()->json(['errors' => Helpers::error_formater('phone', translate('Referrer code already used'))], 203);
             }
 
@@ -1248,7 +1248,7 @@ class CustomerAuthController extends Controller
                 return response()->json(['errors' => Helpers::error_formater('ref_code', translate('Invalid referer code'))], 405);
             }
 
-            if (WalletTransaction::where('reference', $request->phone)->first()) {
+            if (CustomerLogic::referralPhoneUsed($request->phone)) {
                 return response()->json(['errors' => Helpers::error_formater('phone', translate('Referrer code already used'))], 203);
             }
 
