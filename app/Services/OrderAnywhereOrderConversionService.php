@@ -76,8 +76,10 @@ class OrderAnywhereOrderConversionService
             ?? data_get($request->metadata, 'address', '');
 
         $order = DB::transaction(function () use ($request, $store, $zoneId, $moduleId, $dropoffAddress) {
+            $guestId = $request->guestId();
             $order = Order::create([
-                'user_id' => $request->customer_id,
+                'user_id' => $guestId ?? $request->customer_id,
+                'is_guest' => $guestId ? 1 : 0,
                 'store_id' => $store->id ?? null,
                 'module_id' => $moduleId,
                 'zone_id' => $zoneId,
@@ -85,7 +87,7 @@ class OrderAnywhereOrderConversionService
                 'order_amount' => (float) ($request->final_amount ?? $request->quote_amount ?? 0),
                 'delivery_charge' => (float) ($request->delivery_fee ?? 0),
                 'order_status' => 'pending',
-                'delivery_address' => $dropoffAddress,
+                'delivery_address' => $guestId ? $this->guestAddress($request, $dropoffAddress) : $dropoffAddress,
                 'payment_method' => $request->payment_method ?? 'cash_on_delivery',
                 'distance' => (float) data_get($request->metadata, 'distance_miles', 0),
             ]);
@@ -311,6 +313,25 @@ class OrderAnywhereOrderConversionService
         }
 
         return $this->autoDispatchNearestDriver($order, $request->id);
+    }
+
+    /** A guest has no account, so the order itself has to say who to contact. Same shape as a normal checkout. */
+    private function guestAddress(OrderAnywhereRequest $request, ?string $address): string
+    {
+        $metadata = (array) $request->metadata;
+
+        return json_encode([
+            'contact_person_name' => (string) $request->customer_name,
+            'contact_person_number' => (string) $request->customer_phone,
+            'contact_person_email' => (string) $request->customer_email,
+            'address_type' => (string) ($metadata['address_type'] ?? 'Delivery'),
+            'address' => (string) $address,
+            'floor' => (string) ($metadata['floor'] ?? ''),
+            'road' => (string) ($metadata['road'] ?? ''),
+            'house' => (string) ($metadata['house'] ?? ''),
+            'longitude' => (string) ($request->dropoff_longitude ?? $metadata['longitude'] ?? ''),
+            'latitude' => (string) ($request->dropoff_latitude ?? $metadata['latitude'] ?? ''),
+        ]);
     }
 
     private function zoneCenterLat(?int $zoneId): ?float

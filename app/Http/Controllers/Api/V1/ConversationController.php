@@ -203,7 +203,7 @@ class ConversationController extends Controller
             if($vd?->store?->module_type == 'rental' && addon_published_status('Rental')){
                 $order = Trips::where('user_id',$request->user()->id)->where('provider_id', $vd->store->id)->whereIn('trip_status',['pending','confirmed','ongoing','completed'])->where('payment_status' ,'unpaid')->count();
             } else{
-                $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             }
         }else if($conv->receiver_type == 'vendor' && $conversation->receiver){
             $vd = Vendor::find($conv->receiver->vendor_id);
@@ -211,17 +211,17 @@ class ConversationController extends Controller
             if($vd?->store?->module_type == 'rental' && addon_published_status('Rental')){
                 $order = Trips::where('user_id',$request->user()->id)->where('provider_id', $vd->store->id)->whereIn('trip_status',['pending','confirmed','ongoing','completed'])->where('payment_status' ,'unpaid')->count();
             } else{
-                $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             }
         }else if($conv->sender_type == 'delivery_man' && $conversation->sender){
             $user2 = DeliveryMan::find($conv->sender->deliveryman_id);
-            $order = Order::where('user_id',$request->user()->id)->where('delivery_man_id', $user2->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+            $order = Order::where('user_id',$request->user()->id)->where('delivery_man_id', $user2->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             if(($order <= 0) && addon_published_status('RideShare')){
                 $order = RideRequest::where('customer_id',$request->user()->id)->where('driver_id', $user2->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
             }
         }else if($conv->receiver_type == 'delivery_man' && $conversation->receiver){
             $user2 = DeliveryMan::find($conv->receiver->deliveryman_id);
-            $order = Order::where('user_id',$request->user()->id)->where('delivery_man_id', $user2->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+            $order = Order::where('user_id',$request->user()->id)->where('delivery_man_id', $user2->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             if(($order <= 0) && addon_published_status('RideShare')){
                 $order = RideRequest::where('customer_id',$request->user()->id)->where('driver_id', $user2->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
             }
@@ -416,7 +416,7 @@ class ConversationController extends Controller
                 if($vd?->store?->module_type == 'rental' && addon_published_status('Rental')){
                     $order = Trips::where('user_id',$request->user()->id)->where('provider_id', $vd->store->id)->whereIn('trip_status',['pending','confirmed','ongoing','completed'])->where('payment_status' ,'unpaid')->count();
                 } else{
-                    $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                    $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 }
 
             }else if($conversation->receiver_type == 'vendor' && $conversation->receiver){
@@ -424,17 +424,17 @@ class ConversationController extends Controller
                 if($vd?->store?->module_type == 'rental' && addon_published_status('Rental')){
                     $order = Trips::where('user_id',$request->user()->id)->where('provider_id', $vd->store->id)->whereIn('trip_status',['pending','confirmed','ongoing','completed'])->where('payment_status' ,'unpaid')->count();
                 } else{
-                    $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                    $order = Order::where('user_id',$request->user()->id)->where('store_id', $vd->stores[0]->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 }
             }else if($conversation->sender_type == 'delivery_man' && $conversation->sender){
                 $user2 = DeliveryMan::find($conversation->sender->deliveryman_id);
-                $order = Order::where('user_id',$user->user_id)->where('delivery_man_id', $user2->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('user_id',$user->user_id)->where('delivery_man_id', $user2->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 if(($order <= 0) && addon_published_status('RideShare')){
                     $order = RideRequest::where('driver_id',$user2->id)->where('customer_id', $user->user_id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
                 }
             }else if($conversation->receiver_type == 'delivery_man' && $conversation->receiver){
                 $user2 = DeliveryMan::find($conversation->receiver->deliveryman_id);
-                $order = Order::where('user_id',$user->user_id)->where('delivery_man_id', $user2->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('user_id',$user->user_id)->where('delivery_man_id', $user2->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 if(($order <= 0) && addon_published_status('RideShare')){
                     $order = RideRequest::where('driver_id',$user2->id)->where('customer_id', $user->user_id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
                 }
@@ -653,13 +653,13 @@ class ConversationController extends Controller
             $order = Order::where('delivery_man_id',$dm->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
         }else if($conv->sender_type == 'customer' && $conversation->sender){
             $user = User::find($conv->sender->user_id);
-            $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+            $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             if(($order <= 0) && addon_published_status('RideShare')){
                 $order = RideRequest::where('driver_id',$dm->id)->where('customer_id', $user->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
             }
         }else if($conv->receiver_type == 'customer' && $conversation->receiver){
             $user = User::find($conv->receiver->user_id);
-            $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+            $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             if(($order <= 0) && addon_published_status('RideShare')){
                 $order = RideRequest::where('driver_id',$dm->id)->where('customer_id', $user->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
             }
@@ -861,13 +861,13 @@ class ConversationController extends Controller
                 $order = Order::where('delivery_man_id',$dm->id)->where('store_id', $vd->stores[0]->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
             }else if($conversation->sender_type == 'customer' && $conversation->sender){
                 $user = User::find($conversation->sender->user_id);
-                $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 if(($order <= 0) && addon_published_status('RideShare')){
                     $order = RideRequest::where('driver_id',$dm->id)->where('customer_id', $user->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
                 }
             }else if($conversation->receiver_type == 'customer' && $conversation->receiver){
                 $user = User::find($conversation->receiver->user_id);
-                $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
+                $order = Order::where('delivery_man_id',$dm->id)->where('user_id', $user->id)->where('is_guest', 0)->whereIn('order_status', ['pending','accepted','confirmed','processing','handover','picked_up'])->count();
                 if(($order <= 0) && addon_published_status('RideShare')){
                     $order = RideRequest::where('driver_id',$dm->id)->where('customer_id', $user->id)->whereIn('current_status', ['pending','accepted','ongoing'])->count();
                 }

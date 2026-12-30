@@ -224,12 +224,12 @@ class CustomerController extends Controller
         $key = $request['search'];
         $customer = User::find($id);
         if (isset($customer)) {
-            $total_order_amount = Order::selectRaw('sum(order_amount) as total_order_amount')->latest()->where(['user_id' => $id])
+            $total_order_amount = Order::selectRaw('sum(order_amount) as total_order_amount')->latest()->where(['user_id' => $id, 'is_guest' => 0])
                 ->when(isset($key), function($query) use($key){
                     $query->Where('id', 'like', "%{$key}%");
                 } )
                 ->Notpos()->get();
-            $orders = Order::withcount('details')->latest()->where(['user_id' => $id])
+            $orders = Order::withcount('details')->latest()->where(['user_id' => $id, 'is_guest' => 0])
             ->when(isset($key), function($query) use($key){
                 $query->Where('id', 'like', "%{$key}%");
             } )
@@ -246,11 +246,11 @@ class CustomerController extends Controller
         $key = $request['search'];
         $customer = User::find($id);
         if (isset($customer)) {
-            $total_trips_amount = Trips::selectRaw('sum(trip_amount) as total_trip_amount')->latest()->where(['user_id' => $id])
+            $total_trips_amount = Trips::selectRaw('sum(trip_amount) as total_trip_amount')->latest()->where(['user_id' => $id, 'is_guest' => 0])
                 ->when(isset($key), function($query) use($key){
                     $query->Where('id', 'like', "%{$key}%");
                 })->get();
-            $trips = Trips::withcount('trip_details')->latest()->where(['user_id' => $id])
+            $trips = Trips::withcount('trip_details')->latest()->where(['user_id' => $id, 'is_guest' => 0])
             ->when(isset($key), function($query) use($key){
                 $query->Where('id', 'like', "%{$key}%");
             })->paginate(config('default_pagination'));
@@ -265,7 +265,7 @@ class CustomerController extends Controller
     {
         $customer = User::find($request->id);
 
-        $orders = Order::latest()->where(['user_id' => $request->id])->Notpos()->get();
+        $orders = Order::latest()->where(['user_id' => $request->id, 'is_guest' => 0])->Notpos()->get();
 
         $data = [
             'orders'=>$orders,
@@ -286,7 +286,7 @@ class CustomerController extends Controller
     {
         $key = explode(' ', $request['search']);
 
-        $trips = Trips::latest()->where(['user_id' => $request->id])
+        $trips = Trips::latest()->where(['user_id' => $request->id, 'is_guest' => 0])
             ->when(isset($key), function ($query) use ($key) {
                 return $query->where(function ($q) use ($key) {
                     foreach ($key as $value) {

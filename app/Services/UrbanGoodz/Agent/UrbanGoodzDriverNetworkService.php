@@ -352,7 +352,7 @@ class UrbanGoodzDriverNetworkService
                     'order_amount' => (float) $order->order_amount,
                     'payment_method' => $order->payment_method,
                     'store_name' => $order->store?->name,
-                    'customer_name' => trim("{$order->customer?->f_name} {$order->customer?->l_name}") ?: null,
+                    'customer_name' => $order->placedByName(),
                     'delivery_address' => is_array($address) ? ($address['address'] ?? null) : null,
                     'schedule_at' => $order->schedule_at,
                     // Order casts created_at to a plain string, not Carbon.

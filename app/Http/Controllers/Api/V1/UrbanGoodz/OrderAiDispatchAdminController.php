@@ -47,7 +47,7 @@ class OrderAiDispatchAdminController extends Controller
                 return [
                     'id' => $o->id,
                     'order_number' => $o->order_number,
-                    'customer_name' => $o->customer ? $o->customer->f_name . ' ' . $o->customer->l_name : null,
+                    'customer_name' => $o->placedByName(),
                     'store_name' => $o->store ? $o->store->name : null,
                     'store_address' => $o->store ? $o->store->address : null,
                     'zone_id' => $o->zone_id,

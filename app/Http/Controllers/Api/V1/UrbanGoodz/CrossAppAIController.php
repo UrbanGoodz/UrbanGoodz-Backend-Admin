@@ -189,7 +189,7 @@ class CrossAppAIController extends Controller
         ]);
 
         // Find the referenced order
-        $order = \App\Models\Order::where('user_id', $customerId)
+        $order = \App\Models\Order::ofCustomer($customerId)
             ->latest()
             ->first();
 

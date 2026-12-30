@@ -89,12 +89,12 @@ class OrderAnywhereDispatchIntegrationService
             $payload = [
                 'order_id' => $order->id,
                 'delivery_man_id' => $driverId,
-                'customer_id' => $order->user_id,
+                'customer_id' => $order->is_guest ? null : $order->user_id,
                 'vendor_id' => $order->store_id,
                 'source_type' => 'order_anywhere',
                 'source_id' => $order->id,
                 'created_by_type' => $options['created_by_type'] ?? 'customer',
-                'created_by_id' => $options['created_by_id'] ?? $order->user_id,
+                'created_by_id' => $options['created_by_id'] ?? ($order->is_guest ? null : $order->user_id),
                 'title' => 'Order #' . $order->id,
                 'driver_payout_amount' => $options['driver_payout_amount'] ?? null,
                 'offer_expires_at' => $options['offer_expires_at'] ?? now()->addMinutes(15),
@@ -105,7 +105,10 @@ class OrderAnywhereDispatchIntegrationService
                     'payment_method' => $order->payment_method,
                     'distance' => $order->distance,
                     'pickup_address' => $options['pickup_address'] ?? '',
-                    'dropoff_address' => $order->delivery_address,
+                    // A guest's address is stored with their contact details; the driver needs just the address here.
+                    'dropoff_address' => $order->is_guest
+                        ? data_get(json_decode((string) $order->delivery_address, true), 'address', $order->delivery_address)
+                        : $order->delivery_address,
                 ],
             ];
 

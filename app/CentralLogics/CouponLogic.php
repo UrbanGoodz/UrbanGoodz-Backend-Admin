@@ -76,7 +76,7 @@ class CouponLogic
         }
         else if($coupon->coupon_type == 'first_order')
         {
-            $total = Order::where(['user_id' => $user_id])->count();
+            $total = Order::ofCustomer($user_id)->count();
             if ($total < $coupon['limit']) {
                 return 200;
             }else{
@@ -86,7 +86,7 @@ class CouponLogic
         if ($coupon['limit'] == null) {
             return 200;
         } else {
-            $total = Order::where(['user_id' => $user_id, 'coupon_code' => $coupon['code']])->count();
+            $total = Order::ofCustomer($user_id)->where('coupon_code', $coupon['code'])->count();
             if ($total < $coupon['limit']) {
                 return 200;
             }else{

@@ -330,7 +330,7 @@ Provide:
             ], 404);
         }
 
-        if ($txn->order->user_id != $data['customer_id']) {
+        if ($txn->order->is_guest || $txn->order->user_id != $data['customer_id']) {
             return response()->json([
                 'success' => false,
                 'message' => 'Unauthorized',

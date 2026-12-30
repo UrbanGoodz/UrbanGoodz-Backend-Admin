@@ -1159,7 +1159,7 @@ class UrbanGoodzAIExecutionService
         }
 
         try {
-            $before = Order::withoutGlobalScopes()->where('id', $orderId)->where('user_id', $customerId)->first();
+            $before = Order::withoutGlobalScopes()->where('id', $orderId)->ofCustomer($customerId)->first();
             if (!$before) {
                 return $this->failedAction('cancel_order', "Order {$orderId} was not found on this account.");
             }

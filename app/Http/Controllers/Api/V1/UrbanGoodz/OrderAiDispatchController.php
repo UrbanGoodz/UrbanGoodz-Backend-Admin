@@ -25,7 +25,7 @@ class OrderAiDispatchController extends Controller
         ]);
 
         $order = Order::with('store')
-            ->where('user_id', auth('api')->id())
+            ->ofCustomer(auth('api')->id())
             ->findOrFail($orderId);
 
         if ($order->delivery_man_id) {
@@ -131,7 +131,7 @@ class OrderAiDispatchController extends Controller
     public function dispatchStatus(Request $request, $orderId)
     {
         $order = Order::with(['delivery_man', 'store'])
-            ->where('user_id', auth('api')->id())
+            ->ofCustomer(auth('api')->id())
             ->findOrFail($orderId);
 
         $dispatches = AiDispatch::with('deliveryMan')
