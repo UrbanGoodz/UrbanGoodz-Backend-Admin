@@ -187,7 +187,7 @@ class FraudDetectionController extends Controller
             }
 
             // Check for rapid order placement
-            $recentOrders = Order::where('user_id', $entity->id)
+            $recentOrders = Order::ofCustomer($entity->id)
                 ->where('created_at', '>=', now()->subHours(1))
                 ->count();
 

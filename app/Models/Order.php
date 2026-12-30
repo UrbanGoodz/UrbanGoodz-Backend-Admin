@@ -250,6 +250,22 @@ class Order extends Model
         return $this->module ? $this->module->module_type : null;
     }
 
+    /** Guest ids and customer ids share one numeric space, so user_id alone also matches a stranger's guest order. */
+    public function scopeOfCustomer($query, $customerId)
+    {
+        return $query->where('user_id', $customerId)->where('is_guest', 0);
+    }
+
+    /** The person who placed the order. For a guest, user_id must never be looked up as a customer. */
+    public function placedByName(): ?string
+    {
+        $name = $this->is_guest
+            ? data_get(json_decode((string) $this->delivery_address, true), 'contact_person_name')
+            : trim("{$this->customer?->f_name} {$this->customer?->l_name}");
+
+        return $name ?: null;
+    }
+
     public function scopeAccepteByDeliveryman($query)
     {
         return $query->where('order_status', 'accepted');

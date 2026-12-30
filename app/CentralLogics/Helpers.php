@@ -2232,7 +2232,7 @@ class Helpers
                 $customer_details = json_decode($order['delivery_address'], true);
                 $value = self::order_status_update_message($status, $order->module->module_type, 'en');
                 $value = self::text_variable_data_format(value: $value, store_name: $order->store?->name, order_id: $order->id, user_name: "{$customer_details['contact_person_name']}", delivery_man_name: "{$order->delivery_man?->f_name} {$order->delivery_man?->l_name}");
-                $user_fcm = $order->guest->fcm_token;
+                $user_fcm = $order->guest?->fcm_token;
 
             } else {
 

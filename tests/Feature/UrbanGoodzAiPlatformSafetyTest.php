@@ -108,6 +108,11 @@ class UrbanGoodzAiPlatformSafetyTest extends TestCase
                 'updated_at' => now(),
             ],
         ]);
+        // A guest who has the same number as customer 1.
+        DB::table('orders')->insert([
+            'id' => 555, 'user_id' => 1, 'is_guest' => true, 'delivery_man_id' => null,
+            'order_status' => 'pending', 'order_amount' => 55, 'created_at' => now(), 'updated_at' => now(),
+        ]);
 
         $provider = Mockery::mock(UrbanGoodzAIService::class);
         $provider->shouldReceive('isConfigured')->andReturnFalse();
@@ -119,6 +124,7 @@ class UrbanGoodzAiPlatformSafetyTest extends TestCase
         $this->assertSame('resolved', $conversation->status);
         $this->assertStringContainsString('Order #101', $conversation->response_text);
         $this->assertStringNotContainsString('Order #999', $conversation->response_text);
+        $this->assertStringNotContainsString('Order #555', $conversation->response_text);
         $this->assertSame('deterministic_database', $conversation->metadata['response_source']);
     }
 
@@ -499,6 +505,7 @@ class UrbanGoodzAiPlatformSafetyTest extends TestCase
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id')->nullable();
+            $table->boolean('is_guest')->default(false);
             $table->unsignedBigInteger('delivery_man_id')->nullable();
             $table->string('order_status');
             $table->decimal('order_amount', 12, 2)->default(0);

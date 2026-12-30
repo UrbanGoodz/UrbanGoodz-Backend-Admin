@@ -507,6 +507,15 @@ class OrderAnywhereRequest extends Model implements PayableRequest
         return (string) ($this->request_number ?? ('OA-' . $this->id));
     }
 
+    /** Set when a guest placed the request. customer_id stays empty then, because guest ids overlap customer ids. */
+    public function guestId(): ?int
+    {
+        $metadata = (array) $this->metadata;
+
+        return $this->customer_id === null && ($metadata['is_guest'] ?? false) === true && (int) ($metadata['guest_id'] ?? 0) > 0
+            ? (int) $metadata['guest_id'] : null;
+    }
+
     public function getPayableCustomerId(): ?int
     {
         return $this->customer_id === null ? null : (int) $this->customer_id;

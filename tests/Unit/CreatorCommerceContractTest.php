@@ -24,7 +24,7 @@ class CreatorCommerceContractTest extends TestCase
     public function test_attribution_validates_customer_and_store_order_ownership(): void
     {
         $controller = file_get_contents(__DIR__.'/../../Modules/ReelsModule/Http/Controllers/Api/V1/CreatorCommerceController.php');
-        $this->assertStringContainsString("where('user_id', \$userId)->where('store_id', \$attribution->store_id)", $controller);
+        $this->assertStringContainsString("ofCustomer(\$userId)->where('store_id', \$attribution->store_id)", $controller);
         $this->assertStringContainsString('Attribution has already been finalized.', $controller);
         $this->assertStringContainsString('UrbanGoodzCreatorEarning::create', $controller);
     }

@@ -389,7 +389,7 @@ class CreatorCommerceController extends Controller
             abort_if($attribution->created_at->lt(now()->subHours(24)), 410, 'Attribution has expired.');
 
             $order = Order::withoutGlobalScopes()->whereKey($data['order_id'])
-                ->where('user_id', $userId)->where('store_id', $attribution->store_id)->firstOrFail();
+                ->ofCustomer($userId)->where('store_id', $attribution->store_id)->firstOrFail();
             $rate = self::creatorCommissionRate();
             $gross = (float) $order->order_amount;
             $commission = round($gross * $rate / 100, 2);

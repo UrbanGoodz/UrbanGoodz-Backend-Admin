@@ -376,11 +376,11 @@ If `discovered_commerce_options` is present in application data, you have found 
                     'created_at' => $customer->created_at instanceof \Carbon\Carbon ? $customer->created_at->format('M Y') : ($customer->created_at ?? 'Unknown'),
                 ];
 
-                $context['total_orders'] = Order::where('user_id', $customerId)->count();
-                $context['total_spent'] = (float) Order::where('user_id', $customerId)->sum('order_amount');
+                $context['total_orders'] = Order::ofCustomer($customerId)->count();
+                $context['total_spent'] = (float) Order::ofCustomer($customerId)->sum('order_amount');
 
                 $context['recent_orders'] = Order::withoutGlobalScope('storage')
-                    ->where('user_id', $customerId)
+                    ->ofCustomer($customerId)
                     ->latest()
                     ->limit(5)
                     ->get(['id', 'order_status', 'order_amount', 'created_at'])
@@ -391,7 +391,7 @@ If `discovered_commerce_options` is present in application data, you have found 
                         'date' => $o->created_at instanceof \Carbon\Carbon ? $o->created_at->format('M d, Y') : ($o->created_at ?? 'Unknown'),
                     ])->toArray();
 
-                $context['active_deliveries'] = Order::where('user_id', $customerId)
+                $context['active_deliveries'] = Order::ofCustomer($customerId)
                     ->whereIn('order_status', ['confirmed', 'processing', 'picked_up', 'on_the_way'])
                     ->count();
             }
@@ -437,7 +437,7 @@ If `discovered_commerce_options` is present in application data, you have found 
     private function getCustomerOrderResponse(int $customerId): string
     {
         $orders = Order::withoutGlobalScope('storage')
-            ->where('user_id', $customerId)
+            ->ofCustomer($customerId)
             ->latest()
             ->limit(5)
             ->get(['id', 'order_status', 'order_amount']);

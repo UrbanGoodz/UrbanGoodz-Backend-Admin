@@ -114,6 +114,7 @@ trait PlaceNewOrder
                     $carts = is_array($request['cart']) ? $request['cart'] : json_decode($request['cart'], true);
                 } else {
                     $carts = Cart::where('user_id', $request->user ? $request->user->id : $request['guest_id'])
+                        ->where('is_guest', $request->user ? 0 : 1)
                         ->where('module_id', getModuleId($request->header('moduleId')))
                         ->get()->toArray();
                 }
@@ -145,7 +146,8 @@ trait PlaceNewOrder
 
                 $orderAnywhereRequest = \App\Models\OrderAnywhereRequest::create([
                     'request_number' => \App\Models\OrderAnywhereRequest::nextRequestNumber(),
-                    'customer_id' => $request->user ? $request->user->id : $request['guest_id'],
+                    // Never a guest's id: it would hand the request to the customer who has the same number.
+                    'customer_id' => $request->user?->id,
                     'customer_name' => $request->contact_person_name ?? ($request->user ? $request->user->f_name . ' ' . $request->user->l_name : 'Guest User'),
                     'customer_phone' => $request->contact_person_number ?? ($request->user ? $request->user->phone : ''),
                     'customer_email' => $request->contact_person_email ?? ($request->user ? $request->user->email : ''),
@@ -161,7 +163,7 @@ trait PlaceNewOrder
                     'status' => 'pending_review',
                     'payment_status' => 'quote_pending',
                     'driver_task_status' => 'confirming_availability',
-                    'vendor_id' => $store->id,
+                    'vendor_id' => $store->vendor_id,
                     'business_id' => $store->id,
                     'product_id' => $productId,
                     'cart_items' => $carts,
@@ -179,10 +181,13 @@ trait PlaceNewOrder
                         'product_image' => $productImage,
                         'distance_miles' => $distance,
                         'delivery_address' => $request->address,
+                        'is_guest' => ! $request->user,
+                        'guest_id' => $request->user ? null : (int) $request['guest_id'],
                     ]),
                 ]);
 
                 Cart::where('user_id', $request->user ? $request->user->id : $request['guest_id'])
+                    ->where('is_guest', $request->user ? 0 : 1)
                     ->where('module_id', getModuleId($request->header('moduleId')))
                     ->delete();
 

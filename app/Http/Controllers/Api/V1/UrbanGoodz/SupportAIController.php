@@ -52,7 +52,7 @@ class SupportAIController extends Controller
         // Enrich with context if order_id provided
         $context = [];
         if (!empty($data['order_id'])) {
-            $order = Order::where('user_id', $customerId)
+            $order = Order::ofCustomer($customerId)
                 ->with(['details.item', 'customer', 'store', 'deliveryMan'])
                 ->find($data['order_id']);
             if ($order) {
@@ -163,7 +163,7 @@ class SupportAIController extends Controller
 
         $query = UrbanGoodzPaymentTransaction::whereHas(
             'order',
-            fn ($orderQuery) => $orderQuery->where('user_id', $customerId)
+            fn ($orderQuery) => $orderQuery->ofCustomer($customerId)
         );
 
         if ($data['order_number'] ?? false) {
@@ -253,7 +253,7 @@ class SupportAIController extends Controller
     {
         if (!$orderId) return ['success' => false, 'message' => 'Order ID required'];
 
-        $order = Order::where('id', $orderId)->where('user_id', $customerId)->first();
+        $order = Order::where('id', $orderId)->ofCustomer($customerId)->first();
         if (!$order) return ['success' => false, 'message' => 'Order not found'];
 
         $eta = null;
@@ -273,7 +273,7 @@ class SupportAIController extends Controller
     {
         if (!$orderId) return ['success' => false, 'message' => 'Order ID required'];
 
-        $order = Order::where('id', $orderId)->where('user_id', $customerId)->first();
+        $order = Order::where('id', $orderId)->ofCustomer($customerId)->first();
         if (!$order) return ['success' => false, 'message' => 'Order not found'];
 
         if (!in_array($order->order_status, ['pending', 'confirmed'])) {
@@ -289,7 +289,7 @@ class SupportAIController extends Controller
     {
         if (!$orderId) return ['success' => false, 'message' => 'Order ID required'];
 
-        $order = Order::where('id', $orderId)->where('user_id', $customerId)->first();
+        $order = Order::where('id', $orderId)->ofCustomer($customerId)->first();
         if (!$order) return ['success' => false, 'message' => 'Order not found'];
 
         if ($order->order_status === 'cancelled') {
@@ -317,7 +317,7 @@ class SupportAIController extends Controller
     {
         if (!$orderId) return ['success' => false, 'message' => 'Order ID required'];
 
-        $order = Order::where('id', $orderId)->where('user_id', $customerId)->first();
+        $order = Order::where('id', $orderId)->ofCustomer($customerId)->first();
         if (!$order) return ['success' => false, 'message' => 'Order not found'];
 
         if (!$order->delivery_man_id) {
@@ -331,7 +331,7 @@ class SupportAIController extends Controller
     {
         if (!$orderId) return ['success' => false, 'message' => 'Order ID required'];
 
-        $order = Order::where('id', $orderId)->where('user_id', $customerId)->first();
+        $order = Order::where('id', $orderId)->ofCustomer($customerId)->first();
         if (!$order) return ['success' => false, 'message' => 'Order not found'];
 
         $driver = $order->deliveryMan;

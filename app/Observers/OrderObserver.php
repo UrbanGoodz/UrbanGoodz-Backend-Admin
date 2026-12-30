@@ -96,7 +96,7 @@ class OrderObserver
             );
         }
 
-        if ($order->wasChanged('payment_status') && (int) $order->user_id > 0) {
+        if ($order->wasChanged('payment_status') && (int) $order->user_id > 0 && ! $order->is_guest) {
             event(
                 UrbanGoodzRealtimeUpdate::paymentStatus(
                     'shopper',

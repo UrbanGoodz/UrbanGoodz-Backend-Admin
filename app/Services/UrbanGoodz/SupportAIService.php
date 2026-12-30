@@ -582,7 +582,7 @@ Format for admin dashboard display. Use bullet points for readability.";
         $order->order_status = 'refunded';
         $order->save();
 
-        $customer = User::find($order->user_id);
+        $customer = $order->is_guest ? null : User::find($order->user_id);
         if ($customer) {
             $customer->increment('balance', $refundAmount);
         }
@@ -613,7 +613,7 @@ Format for admin dashboard display. Use bullet points for readability.";
             'refund_note' => $reason,
         ]);
 
-        $customer = User::find($order->user_id);
+        $customer = $order->is_guest ? null : User::find($order->user_id);
         if ($customer) {
             $customer->increment('balance', $amount);
         }
@@ -633,7 +633,7 @@ Format for admin dashboard display. Use bullet points for readability.";
             $amount = (float) $order->order_amount;
         }
 
-        $customer = User::find($order->user_id);
+        $customer = $order->is_guest ? null : User::find($order->user_id);
         if (!$customer) {
             return ['success' => false, 'error' => 'Customer not found for credit.'];
         }
