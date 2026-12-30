@@ -226,8 +226,9 @@ return Application::configure(basePath: dirname(__DIR__))
             ->runInBackground();
 
         // Finishes deleted accounts: retries files, and removes roadside ID once its safety report is closed.
+        // The live server only starts scheduled jobs every five minutes, so any other minute would never run.
         $schedule->command('accounts:finish-erasures')
-            ->hourlyAt(41)
+            ->hourlyAt(40)
             ->withoutOverlapping()
             ->runInBackground();
 
